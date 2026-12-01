@@ -94,14 +94,15 @@ PU4: urejanje in brisanje stroška\
 PU5: izbira kategorije\
 PU7: vnos mesečnega priliva\
 PU8: opozorilo o preseganju priporočenega dnevnega limita\
-PU9: prikaz priporočenega dnevnega limita
+PU9: prikaz priporočenega dnevnega limita\
+PU11: registracija uporabnika
 
 **Načrtovane funkcionalnosti:**\
 PU6: pregled statistike po kategorijah\
 PU10: upravljanje kategorij
 
 Akterja:
-- Uporabnik, ki upravlja stroške in mesečni priliv ter vidi priporočeni dnevni limit
+- Uporabnik, ki se lahko registrira, upravlja stroške in mesečni priliv ter vidi priporočeni dnevni limit
 - Administrator, ki upravlja kategorije
 
 Povezave:
