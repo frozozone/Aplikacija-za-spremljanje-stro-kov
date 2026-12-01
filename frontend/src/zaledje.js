@@ -53,9 +53,9 @@ export const posodobiStrosek = (id, strosek) => posljiJson(`/strosek/${id}`, "PU
 export const izbrisiStrosek = (id) => posljiZahtevo(`/strosek/${id}`, { method: "DELETE" });
 //dnevni limit za danes, napaka 404 pomeni, da priliv za tekoci mesec se ni vnesen
 export const naloziDnevniLimit = () => posljiZahtevo("/dnevni-limit");
-
 export const naloziPriliv = () => posljiZahtevo("/priliv");
-
+//poraba po glavnih kategorijah za izbran mesec (mesec 1 do 12), napaka 400 pomeni neveljavno leto ali mesec
+export const naloziStatistiko = (leto, mesec) => posljiZahtevo(`/statistika?leto=${leto}&mesec=${mesec}`);
 //shrani priliv za tekoči mesec, ce obstaja ga backend posodobi
 export const shraniPriliv = (znesek) => posljiJson("/priliv", "PUT", {znesek});
 
