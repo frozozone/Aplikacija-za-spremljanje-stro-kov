@@ -43,6 +43,7 @@ Dnevni limit se vsak dan izračuna na novo. Če danes porabiš manj, je jutri dn
 - iskanje po nazivu in filtriranje po kategoriji (PU2),
 - urejanje (PU3), dodajanje in brisanje stroškov (PU4) z izbiro kategorije (PU5)
 - vnos mesečnega priliva (PU7), prikaz priporočenega dnevnega limita (PU9) in opozorilo pred shranjevanjem stroška, ki preseže dnevni limit (PU8)
+- registracija uporabnika (PU11); prijave še ni
 
 Načrtovano:
 - pregled porabe po kategorijah za tekoči mesec (PU6); če je stroškov premalo, se izpiše sporočilo "premalo podatkov",
@@ -93,14 +94,15 @@ PU4: urejanje in brisanje stroška\
 PU5: izbira kategorije\
 PU7: vnos mesečnega priliva\
 PU8: opozorilo o preseganju priporočenega dnevnega limita\
-PU9: prikaz priporočenega dnevnega limita
+PU9: prikaz priporočenega dnevnega limita\
+PU11: registracija uporabnika
 
 **Načrtovane funkcionalnosti:**\
 PU6: pregled statistike po kategorijah\
 PU10: upravljanje kategorij
 
 Akterja:
-- Uporabnik, ki upravlja stroške in mesečni priliv ter vidi priporočeni dnevni limit
+- Uporabnik, ki se lahko registrira, upravlja stroške in mesečni priliv ter vidi priporočeni dnevni limit
 - Administrator, ki upravlja kategorije
 
 Povezave:
@@ -112,6 +114,8 @@ Povezave:
 [Opis primerov uporabe](docs/DPU/Primeri_uporabe_PU-01_PU-10.pdf)
 ## Uporabniške zgodbe:
 [Uporabniške zgodbe](docs/user-stories.md)
+
+[Uporabniška zgodba: registracija](docs/user-stories_registracija.md)
 ## Razredni diagram:
 ![Razredni diagram](docs/Razredni-diagram/Class_Diagram.svg)
 
@@ -119,7 +123,7 @@ Povezave:
 ## Uporabljene tehnologije
 Backend:
 - Java 21
-- Spring Boot 3.2.5 (Spring Web, Spring Data JPA, Validation)
+- Spring Boot 3.2.5 (Spring Web, Spring Data JPA, Validation, Spring Security Crypto za bcrypt)
 - Postgres: 16
 - Swagger (springdoc-openapi 2.2.0)
 - Maven 3.9.16 (prek Maven Wrapperja 3.3.4; Mavena ni treba namestiti posebej)
@@ -146,6 +150,7 @@ Baza in orodja:
 │   │   │   ├── KontrolerStrosek.java       # dodajanje, branje, urejanje, brisanje stroškov
 │   │   │   ├── KontrolerKategorija.java    # vrne seznam kategorij
 │   │   │   ├── KontrolerNacinPlacila.java  # vrne seznam načinov plačila
+│   │   │   ├── KontrolerUporabnik.java     # registracija uporabnika
 │   │   │   └── ObravnavaNapak.java         # napake iz kontrolerjev vrne kot {"message": "..."}
 │   │   ├── entitete/                       # entitete (tabele) in dostop do baze
 │   │   │   ├── Strosek.java                # tabela strosek
@@ -156,8 +161,10 @@ Baza in orodja:
 │   │   │   ├── StrosekBaza.java            # JpaRepository + findByKategorija
 │   │   │   ├── KategorijaBaza.java         # JpaRepository + kategorije po abecedi
 │   │   │   ├── NacinPlacilaBaza.java       # JpaRepository + načini plačila po abecedi
-│   │   │   └── UporabnikBaza.java          # JpaRepository + iskanje po uporabniškem imenu
+│   │   │   ├── UporabnikBaza.java          # JpaRepository + iskanje po uporabniškem imenu, zasedenost imena in e-pošte
+│   │   │   └── VlogaBaza.java              # JpaRepository + iskanje po nazivu
 │   │   └── config/
+│   │       ├── GesloConfig.java            # bcrypt kodirnik gesel
 │   │       └── CorsConfig.java             # dovoli, da frontend kliče backend
 │   ├── src/main/resources/
 │   │   └── application.properties          # povezava na bazo, Swagger in privzeti uporabnik
@@ -166,9 +173,10 @@ Baza in orodja:
 ├── frontend/                               # React aplikacija
 │   ├── src/
 │   │   ├── main.jsx                        # vstopna točka
-│   │   ├── App.jsx                         # ogrodje strani (glava + stran s stroški)
+│   │   ├── App.jsx                         # ogrodje strani, preklop med stroški in registracijo
 │   │   ├── Header.jsx                      # glava strani
 │   │   ├── StranStroski.jsx                # glavna stran: nalaganje podatkov, iskanje, filter, strani
+│   │   ├── StranRegistracija.jsx           # obrazec za registracijo
 │   │   ├── TabelaStroskov.jsx              # tabela stroškov z gumboma za urejanje in brisanje
 │   │   ├── ObrazecNovStrosek.jsx           # obrazec za dodajanje stroška
 │   │   ├── ModalUrejanjeStroska.jsx        # okno za urejanje stroška

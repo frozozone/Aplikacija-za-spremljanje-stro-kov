@@ -58,3 +58,6 @@ export const naloziPriliv = () => posljiZahtevo("/priliv");
 
 //shrani priliv za tekoči mesec, ce obstaja ga backend posodobi
 export const shraniPriliv = (znesek) => posljiJson("/priliv", "PUT", {znesek});
+
+//ustvari nov racun, napaka 400 pomeni neveljaven vnos, 409 pa zasedeno uporabnisko ime ali e-posto
+export const registriraj = (uporabnik) => posljiJson("/registracija", "POST", uporabnik);
