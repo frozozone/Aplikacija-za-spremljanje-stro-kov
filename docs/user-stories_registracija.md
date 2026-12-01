@@ -1,6 +1,16 @@
 # US-5: Registracija uporabnika (PU11)
 
 **Odgovorni član:** Omar Gušmirović  
+**Prioriteta:** Must have  
+**Ocenjena zahtevnost:** 5 točk (lestvica 1, 2, 3, 5, 8)  
+**GitHub Issue:** [#21](https://github.com/frozozone/Aplikacija-za-spremljanje-stro-kov/issues/21)
+
+| Issue | Naloga | Prioriteta | Zahtevnost |
+|---|---|---|---|
+| [#21](https://github.com/frozozone/Aplikacija-za-spremljanje-stro-kov/issues/21) | US-5: Registracija uporabnika (celota) | Must have | 5 |
+| [#22](https://github.com/frozozone/Aplikacija-za-spremljanje-stro-kov/issues/22) | Backend: endpoint POST /registracija | Must have | 2 |
+| [#23](https://github.com/frozozone/Aplikacija-za-spremljanje-stro-kov/issues/23) | Frontend: obrazec za registracijo | Must have | 2 |
+| [#24](https://github.com/frozozone/Aplikacija-za-spremljanje-stro-kov/issues/24) | Testi: registracija | Should have | 1 |
 
 ## Uporabniška zgodba
 
@@ -73,3 +83,45 @@
 **_Then:_** račun nastane z vlogo `Uporabnik`
 
 ## Podrobnosti implementacije
+
+### Baza
+
+- sprememb sheme ni, uporabljata se obstoječi tabeli `uporabnik` in `vloga`
+- `UNIQUE` na `uporabnisko_ime` in `email` je zadnja zaščita, če se dva hkrati registrirata z istimi podatki
+
+### Backend
+
+- `POST /registracija` ob uspehu vrne 201:
+``` json
+{"id": 4, "uporabniskoIme": "luka", "email": "luka@example.com", "ime": "Luka", "priimek": "Horvat", "vloga": "Uporabnik"}
+```
+- 400 pri neveljavnem vnosu, 409 pri zasedenem uporabniškem imenu ali e-pošti, oboje kot `{"message": "..."}` prek obstoječe datoteke `ObravnavaNapak.java`
+- uporabniško ime in e-pošta se pred preverjanjem pretvorita v male črke, zato sta `Ana` in `ana` isto ime
+- geslo se shrani samo kot bcrypt hash (`spring-security-crypto`), odgovor gesla in hasha ne vsebuje
+- zahteva nima polja za vlogo, vloga je vedno `Uporabnik`
+- `spring.mvc.log-resolved-exception=false`, da geslo ob neveljavnem vnosu ne pride v log
+- nove datoteke:
+```config/GesloConfig.java```,
+```entitete/VlogaBaza.java```,
+```storitve/RegistracijaZahteva.java```,
+```storitve/UporabnikOdgovor.java```,
+```storitve/StoritevUporabnik.java```,
+```controller/KontrolerUporabnik.java```
+- spremenjene datoteke: `entitete/UporabnikBaza.java`, `pom.xml`, `application.properties`
+
+### Frontend
+
+- nova komponenta `StranRegistracija.jsx`: obrazec, preverjanje ujemanja gesel in izpis sporočil
+- gumb `Ustvari račun` v `Header.jsx` odpre registracijo, `Nazaj na stroške` pa jo zapre; preklop je v `App.jsx`
+- nova funkcija `registriraj` v `zaledje.js`
+
+### Testi
+
+- `RegistracijaZahtevaTest.java`: pravila vnosa (AC1 do AC4, AC6 do AC8)
+- `StoritevUporabnikTest.java`: hash, vloga in zasedenost (AC1 do AC3, AC9)
+- `KontrolerUporabnikTest.java`: HTTP statusi in oblika odgovorov (AC1, AC2, AC4, AC9)
+- AC5 se preveri ročno v brskalniku
+
+### Dodatna razlaga
+
+- prijave še ni, zato novi uporabnik po registraciji še ne dobi svojih stroškov; aplikacija še vedno uporablja privzetega uporabnika (ana)
