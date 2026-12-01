@@ -8,6 +8,7 @@ import org.springframework.data.repository.query.Param;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.List;
 
 public interface StrosekBaza extends JpaRepository<Strosek, Long> {
     //vrne stroske izbrane kategorije in vseh njenih podkategorij (npr. Hrana -> tudi Trgovina in Restavracije)
@@ -24,4 +25,14 @@ public interface StrosekBaza extends JpaRepository<Strosek, Long> {
         WHERE s.uporabnik.id = :uporabnikId AND s.datum BETWEEN :od AND :do
         """)
     BigDecimal vsotaStroskov(@Param("uporabnikId") Long uporabnikId, @Param("od") LocalDate od, @Param("do") LocalDate doDatuma);
+    //vsota stroskov uporabnika med dvema datumoma (vkljucno), locene po kategoriji (tudi podkategorijah); podkategorije se pristeje glavni kategoriji sele v IzracunStatistike, tukaj ni racunanja
+    @Query("""
+        SELECT new com.example.backend.entitete.VsotaPoKategoriji(k.id, k.naziv, n.id, n.naziv, SUM(s.znesek))
+        FROM Strosek s
+        JOIN s.kategorija k
+        LEFT JOIN k.nadrejena n
+        WHERE s.uporabnik.id = :uporabnikId AND s.datum BETWEEN :od AND :do
+        GROUP BY k.id, k.naziv, n.id, n.naziv
+        """)
+    List<VsotaPoKategoriji> vsotaPoKategorijah(@Param("uporabnikId") Long uporabnikId, @Param("od") LocalDate od, @Param("do") LocalDate doDatuma);
 }
