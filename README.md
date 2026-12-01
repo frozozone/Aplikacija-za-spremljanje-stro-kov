@@ -92,17 +92,20 @@ PU2: iskanje in filtriranje stroškov\
 PU3: dodajanje stroška\
 PU4: urejanje in brisanje stroška\
 PU5: izbira kategorije\
+PU6: pregled statistike po kategorijah\
 PU7: vnos mesečnega priliva\
 PU8: opozorilo o preseganju priporočenega dnevnega limita\
 PU9: prikaz priporočenega dnevnega limita\
 PU11: registracija uporabnika
 
 **Načrtovane funkcionalnosti:**\
-PU6: pregled statistike po kategorijah\
-PU10: upravljanje kategorij
+PU10: upravljanje kategorij\
+PU12: prijava uporabnika\
+PU13: odjava uporabnika
 
 Akterja:
-- Uporabnik, ki se lahko registrira, upravlja stroške in mesečni priliv ter vidi priporočeni dnevni limit
+- Neprijavljen uporabnik, ki se lahko registrira ali prijavi v aplikacijo.
+- Prijavljen uporabnik, ki upravlja stroške in mesečni priliv, vidi priporočeni dnevni limit, statistiko porabe in se lahko odjavi.
 - Administrator, ki upravlja kategorije
 
 Povezave:
@@ -113,9 +116,8 @@ Povezave:
 ## Podroben opis primerov uporabe:
 [Opis primerov uporabe](docs/DPU/Primeri_uporabe_PU-01_PU-10.pdf)
 ## Uporabniške zgodbe:
-[Uporabniške zgodbe](docs/user-stories.md)
-
-[Uporabniška zgodba: registracija](docs/user-stories_registracija.md)
+[Uporabniške zgodbe](docs/user-stories.md)\
+[Uporabniške zgodbe 2](docs/user-stories_v2.md)
 ## Razredni diagram:
 ![Razredni diagram](docs/Razredni-diagram/Class_Diagram.svg)
 
