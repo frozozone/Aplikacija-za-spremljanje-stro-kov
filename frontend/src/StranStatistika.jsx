@@ -133,10 +133,15 @@ function Vsebina({ mesecJeIzbran, rezultat }) {
         </div>
     );
 }
-
+const meseci = [
+    "Januar", "Februar", "Marec", "April",
+    "Maj", "Junij", "Julij", "Avgust",
+    "September", "Oktober", "November", "December"
+];
 function StranStatistika() {
     const [mesec, setMesec] = useState(tekociMesec()); //LLLL-MM, privzeto tekoci mesec, "" ce uporabnik izbrise polje
     //rezultat si zapomni, za kateri mesec velja, zato ga pokazemo samo, ce ustreza trenutno izbranemu mesecu
+    const [leto, stevilkaMeseca] = mesec.split("-").map(Number);
     const [shranjenRezultat, setShranjenRezultat] = useState(null); //{ mesec, vrstice } ali { mesec, napaka: true }
 
     useEffect(() => {
@@ -165,19 +170,35 @@ function StranStatistika() {
             <div className="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
                 <h5 className="mb-0">Statistika porabe po kategorijah</h5>
                 <div className="d-flex align-items-center gap-2">
-                    <label htmlFor="mesec-statistike" className="form-label mb-0">Mesec</label>
-                    <input
-                        id="mesec-statistike"
-                        type="month"
-                        className="form-control form-control-sm"
+                    <label htmlFor="izbira-meseca" className="form-label mb-0">
+                        Obdobje:
+                    </label>
+                    <select //spustni seznam za izbiro meseca
+                        id="izbira-meseca"
+                        className="form-select form-select-sm"
                         style={{ width: "auto" }}
-                        min="2000-01"
-                        max="2100-12"
-                        value={mesec}
-                        onChange={(e) => setMesec(e.target.value)}
-                    />
+                        value={stevilkaMeseca}
+                        onChange={(e) => setMesec(`${leto}-${String(e.target.value).padStart(2, "0")}`)}
+                    >
+                        {meseci.map((ime, indeks) => (
+                            <option key={indeks + 1} value={indeks + 1}>
+                                {ime}
+                            </option>
+                        ))}
+                    </select>
+                    <select //spustni seznam za izbiro leta
+                        className="form-select form-select-sm"
+                        style={{ width: "auto" }}
+                        value={leto}
+                        onChange={(e) => setMesec(`${e.target.value}-${String(stevilkaMeseca).padStart(2, "0")}`)}
+                    >
+                        {Array.from({ length: 101 }, (_, i) => 2000 + i).map((l) => ( //uporabnik lahko izbere leto od 2000 do 2100
+                            <option key={l} value={l}>{l}</option>
+                        ))}
+                    </select>
                 </div>
             </div>
+            {/* Prikaz ustrezne vsebine glede na stanje statistike. */}
             <div className="card-body">
                 <Vsebina mesecJeIzbran={mesec !== ""} rezultat={rezultat} />
             </div>
