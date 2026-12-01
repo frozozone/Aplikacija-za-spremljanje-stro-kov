@@ -5,7 +5,7 @@ export const danasnjiDatum = () => { //vrne danasnji datum v obliki LLLL-MM-DD
   const dan = String(datum.getDate()).padStart(2, '0');
   return `${leto}-${mesec}-${dan}`;
 };
-
+export const tekociMesec = () => danasnjiDatum().slice(0, 7); //vrne tekoci mesec v obliki LLLL-MM (kot ga uporablja <input type="month">)
 export const trenutniCas = () => {
   const datum = new Date();
   const ure = String(datum.getHours()).padStart(2, '0'); //.padStart(2,'0') da dobimo 01,09 namesto 1,9
