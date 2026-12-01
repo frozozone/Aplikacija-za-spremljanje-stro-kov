@@ -8,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.server.ResponseStatusException;
 
 //napake iz vseh kontrolerjev pretvori v odgovor oblike {"message": "..."}, ki ga frontend lahko prikaze
@@ -35,6 +36,11 @@ public class ObravnavaNapak {
         return ustvariOdgovor(HttpStatus.BAD_REQUEST, "Podatki niso veljavni (npr. izbrana kategorija ali način plačila ne obstaja)");
     }
 
+    //parameter v naslovu ima napacno obliko, npr. /statistika?mesec=abc
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<Map<String, String>> obravnavajNapacnoObliko(MethodArgumentTypeMismatchException napaka) {
+        return ustvariOdgovor(HttpStatus.BAD_REQUEST, "Parameter '" + napaka.getName() + "' ima napačno obliko");
+    }
     private ResponseEntity<Map<String, String>> ustvariOdgovor(HttpStatus status, String sporocilo) {
         return ResponseEntity.status(status).body(Map.of("message", sporocilo == null ? status.getReasonPhrase() : sporocilo));
     }

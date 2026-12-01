@@ -1,0 +1,45 @@
+package com.example.backend.storitve;
+
+import java.time.YearMonth;
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
+
+import com.example.backend.entitete.StrosekBaza;
+import com.example.backend.entitete.Uporabnik;
+import com.example.backend.entitete.UporabnikBaza;
+import com.example.backend.entitete.VsotaPoKategoriji;
+
+//zbere stroske uporabnika za izbran mesec in jih preda izracunu (tukaj ni racunanja, da ostane izracun locen in testabilen)
+@Service
+public class StoritevStatistika {
+    private final StrosekBaza strosekBaza;
+    private final UporabnikBaza uporabnikBaza;
+
+    //ko bo narejena prijava, uporabi prijavljenega uporabnika namesto privzetega
+    @Value("${aplikacija.privzeti-uporabnik}") //uporabnisko ime iz application.properties (ana)
+    private String privzetiUporabnik;
+
+    public StoritevStatistika(StrosekBaza strosekBaza, UporabnikBaza uporabnikBaza) {
+        this.strosekBaza = strosekBaza;
+        this.uporabnikBaza = uporabnikBaza;
+    }
+
+    //leto in mesec sta lahko null (potem velja tekoci mesec), neveljavna kombinacija vrne napako 400
+    public List<StatistikaKategorije> izracunaj(Integer leto, Integer mesec) {
+        YearMonth izbraniMesec = IzracunStatistike.izberiMesec(leto, mesec, YearMonth.now());
+        Uporabnik uporabnik = poisciPrivzetegaUporabnika();
+        List<VsotaPoKategoriji> vsote = strosekBaza.vsotaPoKategorijah(
+                uporabnik.getId(), izbraniMesec.atDay(1), izbraniMesec.atEndOfMonth());
+        return IzracunStatistike.izracunaj(vsote);
+    }
+
+    private Uporabnik poisciPrivzetegaUporabnika() {
+        return uporabnikBaza.findByUporabniskoIme(privzetiUporabnik)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR,
+                        "Privzeti uporabnik '" + privzetiUporabnik + "' ne obstaja v bazi (nastavitev aplikacija.privzeti-uporabnik)"));
+    }
+}
