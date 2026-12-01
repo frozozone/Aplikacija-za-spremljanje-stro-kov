@@ -1,9 +1,6 @@
-# US-4: Registracija uporabnika (PU11)
+# US-5: Registracija uporabnika (PU11)
 
 **Odgovorni član:** Omar Gušmirović  
-**Prioriteta:** Must have  
-**Ocenjena zahtevnost:** 3 točke (lestvica 1, 2, 3, 5, 8)  
-**GitHub Issue:** TODO: dodaj povezavo
 
 ## Uporabniška zgodba
 
@@ -76,5 +73,3 @@
 **_Then:_** račun nastane z vlogo `Uporabnik`
 
 ## Podrobnosti implementacije
-
-TODO: dopolni ob implementaciji
