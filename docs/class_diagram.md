@@ -6,7 +6,6 @@
 
 #### Še ni implementirano
 - `StoritevStatistika`, `KontrolerStatistika` in `StatistikaKategorije` (PU6)
-- `StoritevKategorija` (PU10)
 
 ## Opis razredov:
 Aplikacija je slojevita: kontroler, storitev, repozitorij, entiteta.
@@ -30,13 +29,13 @@ Vsi razširjajo JpaRepository, ki že vsebuje osnovne operacije (findAll, findBy
 - `StoritevDnevniLimit`: iz baze zbere priliv in porabo ter ju preda izračunu, sama ne računa.
 - `IzracunDnevnegaLimita`: pomožni razred s statičnimi metodami. Izračun je ločen od baze, zato ga je lahko testirati.
 - `StoritevPriliv`: poišče priliv za tekoči mesec ter ga ustvari ali posodobi.
-- `StoritevKategorija`(načrtovano): dodajanje, preimenovanje in brisanje kategorij.
+- `StoritevKategorija`: dodajanje, preimenovanje in brisanje kategorij ter preverjanje unikatnosti, hierarhije in uporabe pri stroških.
 - `StoritevStatistika`(načrtovano): statistika porabe po kategorijah za izbrano obdobje.
 
 ### Kontrolerji:
 Kontrolerji sprejmejo zahtevo s frontenda in jo predajo storitvi oz. repozitoriju.
 - `KontrolerStrosek`: endpointi za stroške. `prikaziStroske` vrne stroške po straneh (PU1), opcijsko filtrirane po kategoriji in njenih podkategorijah (PU2; iskanje po nazivu je na frontendu). `prikaziStrosek` vrne en strošek ali 404. `dodajStrosek` in `izbrisiStrosek` (PU4) ter `posodobiStrosek` (PU3) urejajo stroške. Zasebna metoda `nastaviSifrante` id-ja kategorije in načina plačila zamenja z zapisoma iz baze oz. vrne 400, če ne obstajata (PU5).
-- `KontrolerKategorija`, `KontrolerNacinPlacila`: `prikaziKategorije` in `prikaziNacinePlacila` vrneta šifrant po abecedi za izbiro v obrazcu (PU5).
+- `KontrolerKategorija`, `KontrolerNacinPlacila`: `prikaziKategorije` in `prikaziNacinePlacila` vrneta šifrant po abecedi za izbiro v obrazcu (PU5); kontroler kategorij omogoča tudi CRUD (PU10).
 - `KontrolerDnevniLimit`: `prikaziDnevniLimit` vrne današnji dnevni limit (PU9) ali 404, če priliv še ni vnesen. Iz odgovora frontend izračuna opozorilo o preseganju limita (PU8).
 - `KontrolerPriliv`: `prikaziPriliv` in `shraniPriliv` za mesečni priliv (PU7).
 - `KontrolerStatistika`(načrtovano): vrne statistiko po kategorijah.
@@ -54,5 +53,5 @@ Kontrolerji sprejmejo zahtevo s frontenda in jo predajo storitvi oz. repozitorij
 - `KontrolerStrosek.pridobi, dodaj, posodobi in izbrisi`: pregled, iskanje ter dodajanje, urejanje in brisanje stroškov; pred shranjevanjem današnjega stroška odjemalec prek `KontrolerDnevniLimit` preveri prekoračitev dnevnega limita (PU8).
 - `KategorijaBaza` in `NacinPlacilaBaza` (`findAllByOrderByNazivAsc`): pridobi urejenega šifranta kategorij in načinov plačila za izbiro pri vnosu ali urejanju stroška.
 - `StoritevStatistika.izracunajZaObdobje`: za izbrano obdobje zbere stroške uporabnika, jih združi po kategorijah ter izračuna skupne zneske in odstotne deleže porabe v zapisu `StatistikaKategorije`.
-- `StoritevKategorija.dodaj, preimenuj in izbrisi`: upravljanje kategorij in podkategorij; pred dodajanjem ali preimenovanjem preveri, da je ime novo, pred brisanjem pa prek `StrosekBaza.findByKategorija` prekliče izbris, če so na kategorijo že vezani stroški.
+- `StoritevKategorija.dodaj, preimenuj in izbrisi`: upravljanje kategorij in podkategorij; pred dodajanjem ali preimenovanjem preveri, da je ime novo, pred brisanjem pa preveri neposredne in podrejene stroške ter obstoj podkategorij.
 - `ObravnavaNapak`: prestreže izjeme iz kontrolerjev in storitev (neveljaven znesek, manjkajoč priliv, ...), ter vrne ustrezno sporočilo o napaki.

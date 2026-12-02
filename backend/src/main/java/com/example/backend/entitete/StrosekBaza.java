@@ -11,6 +11,8 @@ import java.time.LocalDate;
 import java.util.List;
 
 public interface StrosekBaza extends JpaRepository<Strosek, Long> {
+    boolean existsByKategorija_Id(Long kategorijaId);
+
     //vrne stroske izbrane kategorije in vseh njenih podkategorij (npr. Hrana -> tudi Trgovina in Restavracije)
     @Query("""
         SELECT s FROM Strosek s
