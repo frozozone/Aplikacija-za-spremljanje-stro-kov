@@ -2,11 +2,20 @@
 
 body {
   margin: 0;
+  min-height: 100vh;
   font-family: 'Google Sans Flex', sans-serif;
-  color: #000;
-  background: rgb(253, 252, 234);
+  color: #17212b;
+  background: #eef2f6;
 }
 
 #root {
-  background: rgb(255, 254, 237);
+  min-height: 100vh;
+}
+
+.expenses-panel {
+  padding: 1.25rem;
+  background: #fff;
+  border: 1px solid #dce3eb;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(31, 45, 61, 0.06);
 }

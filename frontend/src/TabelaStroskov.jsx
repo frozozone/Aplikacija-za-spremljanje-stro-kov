@@ -4,7 +4,7 @@ const slogGlave = { height: "40px", backgroundColor: "rgb(228, 230, 229)", borde
 
 function TabelaStroskov({ stroski, obIzberi, obIzbrisi }) {
   return (
-    <div className="table-responsive" style={{ maxHeight: "500px", overflowY: "auto", boxShadow: "30px 30px 18px rgba(0,0,0,0.05)", borderRadius: "8px", border: "1px green" }}>
+    <div className="table-responsive" style={{ maxHeight: "500px", overflowY: "auto", boxShadow: "30px 30px 18px rgba(0,0,0,0.05)", borderRadius: "8px", border: "1px solid #cbd5e1" }}>
       <table className="table table-hover" style={{ border: "1px" }}>
         <thead className="table" style={{ textAlign: "left", border: "1px" }}>
           <tr>

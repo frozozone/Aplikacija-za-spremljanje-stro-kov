@@ -189,7 +189,7 @@ function StranStroski() {
 
   return (
     <div className="row g-4">
-      <div className="col-lg-8">
+      <div className="col-lg-8 expenses-panel">
         <div className="mb-3">
           <input
             type="text"
