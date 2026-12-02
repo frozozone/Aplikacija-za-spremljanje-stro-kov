@@ -230,3 +230,117 @@
 ### Dodatna razlaga
 
 - prijave še ni, zato novi uporabnik po registraciji še ne dobi svojih stroškov; aplikacija še vedno uporablja privzetega uporabnika (ana)
+
+# US-6: Upravljanje kategorij (PU10)
+**Odgovorni član:** Patrik Martinec\
+**GitHub Issue:** [#32](https://github.com/frozozone/Aplikacija-za-spremljanje-stro-kov/issues/32)\
+**Prioriteta:** Must Have\
+**Ocenjena zahtevnost:** 8 (lestvica 1, 2, 3, 5, 8)\
+**Status:** In Progress
+
+| **Issue** | **Naloga** | **Prioriteta** | **Zahtevnost** | **Utemeljitev** | **Povezava merge-ov** |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| [#X](https://github.com/frozozone/Aplikacija-za-spremljanje-stro-kov/issues/X) | Backend: CRUD operacije za kategorije in podkategorije | Must Have | 5 | Implementacija endpointov za dodajanje, preimenovanje in brisanje kategorij, preverjanje unikatnosti imen, preprečevanje brisanja kategorij z vezanimi stroški ali podkategorijami ter enotski testi. | [Pull Request #X](https://github.com/frozozone/Aplikacija-za-spremljanje-stro-kov/pull/X) |
+| [#X](https://github.com/frozozone/Aplikacija-za-spremljanje-stro-kov/issues/X) | Frontend: Stran za upravljanje kategorij | Must Have | 3 | Izdelava vmesnika za hierarhični prikaz kategorij in podkategorij, obrazca za dodajanje, sprotno preimenovanje, potrditveno okno za brisanje ter izpis napak. | [Pull Request #X](https://github.com/frozozone/Aplikacija-za-spremljanje-stro-kov/pull/X) |
+
+## Uporabniška zgodba (user story)
+**_Kot_** administrator sistema **_želim_** dodajati nove kategorije in podkategorije ter preimenovati ali brisati obstoječe, **_da_** lahko urejam in prilagajam šifrant kategorij za beleženje stroškov v aplikaciji.
+
+## Pravila za vnos
+
+| Polje | Pravilo |
+|---|---|
+| Ime kategorije | obvezno, 2 do 60 znakov, ne sme vsebovati samo presledkov; unikatno (velikost črk ni pomembna) |
+| Nadrejena kategorija (`nadrejenaId`) | neobvezno (`null` pomeni glavno kategorijo); če je podana, mora obstajati v bazi in ne sme biti podkategorija (največ 2 nivoja hierarhije) |
+
+## Sprejemni kriteriji (acceptance criteria)
+
+### AC1: Pregled obstoječih kategorij in podkategorij
+**_Given:_** v bazi so shranjene glavne kategorije (npr. `Hrana in pijača`) in njihove podkategorije (npr. `Trgovina`, `Restavracije`)\
+**_When:_** administrator v glavi klikne `Kategorije`\
+**_Then:_** prikaže se seznam vseh glavnih kategorij z jasno prikazanimi pripadajočimi podkategorijami ter možnostma `Preimenuj` in `Izbriši` ob vsaki kategoriji
+
+### AC2: Uspešno dodajanje nove glavne kategorije (Scenarij A)
+**_Given:_** kategorija z imenom `Tehnologija` še ne obstaja\
+**_When:_** administrator vnese ime `Tehnologija`, spustni seznam za nadrejeno kategorijo pusti prazen (`Brez (glavna kategorija)`) in klikne `Dodaj kategorijo`\
+**_Then:_** kategorija `Tehnologija` se shrani v bazo kot glavna kategorija, seznam na strani se posodobi brez osveževanja, izpiše se potrditev `Kategorija uspešno dodana.`
+
+### AC3: Uspešno dodajanje nove podkategorije (Scenarij A)
+**_Given:_** glavna kategorija `Hrana in pijača` obstaja, podkategorija `Pekarna` pa še ne\
+**_When:_** administrator vnese ime `Pekarna`, za nadrejeno kategorijo izbere `Hrana in pijača` in klikne `Dodaj kategorijo`\
+**_Then:_** `Pekarna` se shrani v bazo z referenco na `Hrana in pijača` in se na seznamu prikaže kot njena podkategorija
+
+### AC4: Dodajanje kategorije z imenom, ki že obstaja (Alternativni tok A5a - napaka)
+**_Given:_** kategorija `Prevoz` že obstaja v bazi\
+**_When:_** administrator vnese ime `prevoz` (ne glede na velikost črk) in klikne `Dodaj kategorijo`\
+**_Then:_** zahteva se zavrne (HTTP 409), v rdečem besedilu se prikaže opozorilo `Kategorija s tem imenom že obstaja.`, nova kategorija ne nastane
+
+### AC5: Uspešno preimenovanje kategorije (Scenarij B)
+**_Given:_** na seznamu obstaja kategorija `Zabava` in ime `Prosti čas` še ni zasedeno\
+**_When:_** administrator ob kategoriji `Zabava` klikne `Preimenuj`, vnese novo ime `Prosti čas` in potrdi spremembo\
+**_Then:_** ime kategorije v bazi se posodobi na `Prosti čas`, seznam se takoj osveži, obstoječi stroški te kategorije pa ostanejo povezani z njo
+
+### AC6: Neveljavno ime pri dodajanju ali preimenovanju (napaka)
+**_Given:_** administrator dodaja novo kategorijo ali ureja obstoječo\
+**_When:_** pusti polje za ime prazno, vnese samo presledke ali vnese manj kot 2 znaka (npr. `A`)\
+**_Then:_** sprememba se ne shrani (HTTP 400), izpiše se opozorilo `Ime kategorije mora vsebovati med 2 in 60 znakov.`
+
+### AC7: Uspešno brisanje neuporabljene kategorije (Scenarij C)
+**_Given:_** kategorija `Testna kategorija` obstaja in nanjo ni vezan noben strošek niti podkategorija\
+**_When:_** administrator klikne `Izbriši` in v potrditvenem oknu klikne `Potrdi brisanje`\
+**_Then:_** kategorija se trajno izbriše iz baze in izgine s seznama
+
+### AC8: Preklic brisanja kategorije (Alternativni tok C4a)
+**_Given:_** administrator je ob kategoriji `Prevoz` kliknil `Izbriši` in odprto je potrditveno okno\
+**_When:_** administrator klikne `Prekliči`\
+**_Then:_** potrditveno okno se zapre, zahteva na strežnik se ne pošlje in kategorija `Prevoz` ostane nespremenjena
+
+### AC9: Brisanje kategorije z vezanimi stroški (Izjema C6a - napaka)
+**_Given:_** na kategorijo `Hrana in pijača` (ali katero od njenih podkategorij) je vezan vsaj en zabeležen strošek\
+**_When:_** administrator klikne `Izbriši` in potrdi brisanje\
+**_Then:_** strežnik zavrne brisanje (HTTP 409), v rdečem besedilu se prikaže opozorilo `Kategorije ni mogoče izbrisati, ker se uporablja pri zabeleženih stroških.`, kategorija ostane v bazi
+
+### AC10: Brisanje glavne kategorije, ki ima podkategorije (napaka)
+**_Given:_** glavna kategorija `Izobraževanje` nima neposrednih stroškov, ima pa podkategorijo `Knjige`\
+**_When:_** administrator poskuša izbrisati glavno kategorijo `Izobraževanje`\
+**_Then:_** strežnik zavrne brisanje (HTTP 409) in prikaže opozorilo `Kategorije ni mogoče izbrisati, ker vsebuje podkategorije. Najprej izbrišite podkategorije.`
+
+## Podrobnosti implementacije
+
+### Baza
+- Sprememb sheme ni, uporablja se obstoječa tabela `kategorija` (stolpci `id`, `ime`, `nadrejena_id`) ter povezava s tabelo `strosek` (`kategorija_id`).
+- Tuji ključ na `strosek.kategorija_id` deluje kot zadnja zaščita na nivoju baze pred brisanjem uporabljenih kategorij.
+
+### Backend
+- Endpointi v `KontrolerKategorija.java` (razširitev obstoječega ali nov kontroler za administracijo):
+  - `GET /kategorije`: vrne seznam vseh kategorij in podkategorij.
+  - `POST /kategorije`: ustvari novo kategorijo. Prejme `{"ime": "Pekarna", "nadrejenaId": 1}`, vrne `201 Created` s podatki nove kategorije.
+  - `PUT /kategorije/{id}`: preimenuje obstoječo kategorijo. Prejme `{"ime": "Prosti čas"}`, vrne `200 OK` s posodobljeno kategorijo.
+  - `DELETE /kategorije/{id}`: izbriše kategorijo, če ni vezana na stroške in nima podkategorij; vrne `204 No Content`.
+- Validacija in statusne kode (prek obstoječe `ObravnavaNapak.java` v obliki `{"message": "..."}`):
+  - `400 Bad Request`: prazno ali prekratko/predolgo ime, neveljaven `nadrejenaId` (npr. poskus dodajanja podkategorije pod drugo podkategorijo).
+  - `404 Not Found`: kategorija s podanim `id` ne obstaja.
+  - `409 Conflict`: ime že obstaja (primerjava brez upoštevanja velikih/malih črk in odvečnih presledkov), kategorija ima vezane stroške ali vsebuje podkategorije.
+- Nove/spremenjene datoteke:
+  - `controller/KontrolerKategorija.java`
+  - `storitve/StoritevKategorija.java` (poslovna logika, preverjanje unikatnosti, vezanih stroškov in hierarhije)
+  - `storitve/KategorijaZahteva.java` (DTO za vnos/preimenovanje)
+  - `entitete/KategorijaBaza.java` (poizvedbe `existsByImeIgnoreCase`, `existsByNadrejenaId`)
+  - `entitete/StrosekBaza.java` (poizvedba `existsByKategorijaId`)
+
+### Frontend
+- Nova komponenta `StranKategorije.jsx`:
+  - Hierarhični prikaz glavnih kategorij in zamaknjenih podkategorij.
+  - Obrazec na vrhu za dodajanje nove kategorije (vnosno polje za ime + spustni seznam za izbiro nadrejene glavne kategorije).
+  - Možnost inline preimenovanja ob kliku na `Preimenuj` (vnosno polje s gumboma `Shrani` in `Prekliči`).
+  - Potrditveno modalno okno ob kliku na `Izbriši` za preprečitev nenamernega brisanja.
+- Posodobitev `Header.jsx` (nov gumb `Kategorije`) in `App.jsx` (preklop na pogled `StranKategorije`).
+- Nove funkcije v `zaledje.js`: `dodajKategorijo`, `preimenujKategorijo`, `izbrisiKategorijo`.
+
+### Testi
+- `StoritevKategorijaTest.java`: enotski testi za dodajanje, preimenovanje, brisanje, zaznavo duplikatov in zavrnitev brisanja ob vezanih stroških ali podkategorijah (AC2, AC3, AC4, AC5, AC6, AC7, AC9, AC10).
+- `KontrolerKategorijaTest.java`: preverjanje HTTP statusnih kod (`201`, `200`, `204`, `400`, `404`, `409`) in JSON odgovorov.
+- AC1 in AC8 se preverita ročno v brskalniku.
+
+### Dodatna razlaga
+- Ker avtentikacija in avtorizacija še nista implementirani (prijava je v ločeni zgodbi), je zavihku `Kategorije` trenutno mogoče dostopati neposredno iz navigacijske vrstice brez prijave v administratorski račun.
