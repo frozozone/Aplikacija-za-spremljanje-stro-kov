@@ -1,4 +1,4 @@
-//gumba Stroški in Statistika preklapljata med razdelkoma, gumb desno preklaplja med stranjo s stroski in registracijo, kateri razdelek je odprt in kaj se zgodi ob kliku doloci App
+//Navigacija med glavnimi stranmi; kateri razdelek je odprt določi App.
 function Header({ aktivnaStran, obIzbiri }){
     const jeRegistracija = aktivnaStran === "registracija";
     const razredGumba = (stran) => `btn btn-sm ${aktivnaStran === stran ? "btn-light" : "btn-outline-light"}`;
@@ -9,6 +9,7 @@ function Header({ aktivnaStran, obIzbiri }){
                 <div className="d-flex gap-2">
                     <button type="button" className={razredGumba("stroski")} onClick={() => obIzbiri("stroski")}>Stroški</button>
                     <button type="button" className={razredGumba("statistika")} onClick={() => obIzbiri("statistika")}>Statistika</button>
+                    <button type="button" className={razredGumba("kategorije")} onClick={() => obIzbiri("kategorije")}>Kategorije</button>
                 </div>
                 <button type="button" className="btn btn-sm btn-outline-light" onClick={() => obIzbiri(jeRegistracija ? "stroski" : "registracija")}>
                     {jeRegistracija ? "Nazaj na stroške" : "Ustvari račun"}

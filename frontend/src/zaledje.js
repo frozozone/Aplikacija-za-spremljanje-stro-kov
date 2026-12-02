@@ -36,7 +36,10 @@ const posljiZahtevo = async (pot, nastavitve = {}) => {
 const posljiJson = (pot, metoda, podatki) =>
   posljiZahtevo(pot, { method: metoda, body: JSON.stringify(podatki) });
 
-export const naloziKategorije = () => posljiZahtevo("/kategorija");
+export const naloziKategorije = () => posljiZahtevo("/kategorije");
+export const dodajKategorijo = (kategorija) => posljiJson("/kategorije", "POST", kategorija);
+export const preimenujKategorijo = (id, ime) => posljiJson(`/kategorije/${id}`, "PUT", { ime });
+export const izbrisiKategorijo = (id) => posljiZahtevo(`/kategorije/${id}`, { method: "DELETE" });
 export const naloziNacinePlacila = () => posljiZahtevo("/nacin-placila");
 
 //nalozi eno stran stroskov, po zelji filtrirano po kategoriji

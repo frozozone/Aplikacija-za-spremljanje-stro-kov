@@ -44,10 +44,10 @@ Dnevni limit se vsak dan izračuna na novo. Če danes porabiš manj, je jutri dn
 - urejanje (PU3), dodajanje in brisanje stroškov (PU4) z izbiro kategorije (PU5)
 - vnos mesečnega priliva (PU7), prikaz priporočenega dnevnega limita (PU9) in opozorilo pred shranjevanjem stroška, ki preseže dnevni limit (PU8)
 - registracija uporabnika (PU11); prijave še ni
+- upravljanje kategorij in podkategorij (PU10)
 
 Načrtovano:
-- pregled porabe po kategorijah za tekoči mesec (PU6); če je stroškov premalo, se izpiše sporočilo "premalo podatkov",
-- upravljanje kategorij, ki ga opravlja administrator (PU10)
+- pregled porabe po kategorijah za tekoči mesec (PU6); če je stroškov premalo, se izpiše sporočilo "premalo podatkov"
 
 ### Obseg rešitve in morebitne omejitve
 
@@ -99,7 +99,6 @@ PU9: prikaz priporočenega dnevnega limita\
 PU11: registracija uporabnika
 
 **Načrtovane funkcionalnosti:**\
-PU10: upravljanje kategorij\
 PU12: prijava uporabnika\
 PU13: odjava uporabnika
 
@@ -150,7 +149,7 @@ Baza in orodja:
 │   │   ├── BackendApplication.java         # zažene aplikacijo
 │   │   ├── controller/                     # kontrolerji z endpointi
 │   │   │   ├── KontrolerStrosek.java       # dodajanje, branje, urejanje, brisanje stroškov
-│   │   │   ├── KontrolerKategorija.java    # vrne seznam kategorij
+│   │   │   ├── KontrolerKategorija.java    # pregled in upravljanje kategorij
 │   │   │   ├── KontrolerNacinPlacila.java  # vrne seznam načinov plačila
 │   │   │   ├── KontrolerUporabnik.java     # registracija uporabnika
 │   │   │   └── ObravnavaNapak.java         # napake iz kontrolerjev vrne kot {"message": "..."}
@@ -179,6 +178,7 @@ Baza in orodja:
 │   │   ├── Header.jsx                      # glava strani
 │   │   ├── StranStroski.jsx                # glavna stran: nalaganje podatkov, iskanje, filter, strani
 │   │   ├── StranRegistracija.jsx           # obrazec za registracijo
+│   │   ├── StranKategorije.jsx             # upravljanje kategorij in podkategorij
 │   │   ├── TabelaStroskov.jsx              # tabela stroškov z gumboma za urejanje in brisanje
 │   │   ├── ObrazecNovStrosek.jsx           # obrazec za dodajanje stroška
 │   │   ├── ModalUrejanjeStroska.jsx        # okno za urejanje stroška
