@@ -8,6 +8,7 @@ import java.math.BigDecimal;
 import java.time.YearMonth;
 import java.util.List;
 
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
@@ -63,7 +64,8 @@ class IzracunStatistikeTest {
     }
 
     @Test
-    void uspesenPrikazTabele() { //AC1:9 kategorij od najvecje do najmanjse porabe, skupaj 838,03 €
+    @DisplayName("AC1: uspešen prikaz tabele - 9 kategorij od največje do najmanjše porabe, skupaj 838,03€")
+    void uspesenPrikazTabele() {
         List<StatistikaKategorije> s = IzracunStatistike.izracunaj(junij2026());
         assertEquals(9, s.size());
         preveriVrstico(s.get(0), "Stanovanje in gospodinjstvo", "361.20", "43.1");
@@ -80,6 +82,7 @@ class IzracunStatistikeTest {
     }
 
     @Test
+    @DisplayName("AC2: podkategorije se prištejejo glavni kategoriji")
     void podkategorijeSePristejejoGlavniKategoriji() { //AC2:47,85 + 48,30 + 6,70 + 3,50 = 106,35 v eni vrstici
         List<StatistikaKategorije> s = IzracunStatistike.izracunaj(List.of(
                 pod(11, "Trgovina", 1, "Hrana in pijača", "47.85"),
@@ -93,7 +96,8 @@ class IzracunStatistikeTest {
     }
 
     @Test
-    void samoEnaKategorija() { //AC6:vec podkategorij iste glavne kategorije - ena vrstica s 100,0 %
+    @DisplayName("AC6: samo ena glavna kategorija ima delež 100,0%")
+    void samoEnaKategorija() {
         List<StatistikaKategorije> s = IzracunStatistike.izracunaj(List.of(
                 pod(18, "Najemnina", 4, "Stanovanje in gospodinjstvo", "320.00"),
                 pod(19, "Elektrika", 4, "Stanovanje in gospodinjstvo", "41.20")
@@ -103,16 +107,19 @@ class IzracunStatistikeTest {
     }
 
     @Test
+    @DisplayName("AC8: v izbranem mesecu ni stroškov - vrne prazen seznam")
     void mesecBrezStroskov() { //AC8:ni stroskov - prazen seznam
         assertTrue(IzracunStatistike.izracunaj(List.of()).isEmpty());
     }
 
     @Test
-    void brezParametrovJeTekociMesec() { //AC10:brez parametrov velja tekoci mesec
+    @DisplayName("AC3: privzeti mesec je tekoči")
+    void brezParametrovJeTekociMesec() {
         assertEquals(TEKOCI_MESEC, IzracunStatistike.izberiMesec(null, null, TEKOCI_MESEC));
     }
 
     @Test
+    @DisplayName("Veljavna kombinacija leta in meseca se vrne nespremenjeno")
     void veljavenMesec() {
         assertEquals(YearMonth.of(2026, 6), IzracunStatistike.izberiMesec(2026, 6, TEKOCI_MESEC));
     }
@@ -125,19 +132,22 @@ class IzracunStatistikeTest {
     }
 
     @Test
-    void neveljavenMesec() { //AC10:mesec=13 (in 0)
+    @DisplayName("AC10: neveljaven vnos meseca")
+    void neveljavenMesec() { //mesec=13 (in 0)
         preveriNapako(2026, 13, "Mesec mora biti med 1 in 12");
         preveriNapako(2026, 0, "Mesec mora biti med 1 in 12");
     }
 
     @Test
-    void neveljavnoLeto() { //AC10: leto izven 2000 do 2100
+    @DisplayName("AC10: neveljaven vnos leta")
+    void neveljavnoLeto() { //leto izven 2000 do 2100
         preveriNapako(1999, 6, "Leto mora biti med 2000 in 2100");
         preveriNapako(2101, 6, "Leto mora biti med 2000 in 2100");
     }
 
     @Test
-    void podanSamoEnParameter() { //AC10:samo leto ali samo mesec
+    @DisplayName("AC10: samo leto ali samo mesec vrne 400")
+    void podanSamoEnParameter() {
         String sporocilo = "Podati je treba leto in mesec skupaj (ali nobenega od njiju)";
         preveriNapako(2026, null, sporocilo);
         preveriNapako(null, 6, sporocilo);
