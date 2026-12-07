@@ -148,27 +148,57 @@ Baza in orodja:
 │   ├── src/main/java/com/example/backend/
 │   │   ├── BackendApplication.java         # zažene aplikacijo
 │   │   ├── controller/                     # kontrolerji z endpointi
-│   │   │   ├── KontrolerStrosek.java       # dodajanje, branje, urejanje, brisanje stroškov
+│   │   │   ├── KontrolerDnevniLimit.java 
 │   │   │   ├── KontrolerKategorija.java    # pregled in upravljanje kategorij
 │   │   │   ├── KontrolerNacinPlacila.java  # vrne seznam načinov plačila
+│   │   │   ├── KontrolerPriliv.java
+│   │   │   ├── KontrolerStatistika.java
+│   │   │   ├── KontrolerStrosek.java       # dodajanje, branje, urejanje, brisanje stroškov
 │   │   │   ├── KontrolerUporabnik.java     # registracija uporabnika
 │   │   │   └── ObravnavaNapak.java         # napake iz kontrolerjev vrne kot {"message": "..."}
 │   │   ├── entitete/                       # entitete (tabele) in dostop do baze
-│   │   │   ├── Strosek.java                # tabela strosek
 │   │   │   ├── Kategorija.java             # tabela kategorija (z nadrejeno kategorijo)
-│   │   │   ├── NacinPlacila.java           # tabela nacin_placila
-│   │   │   ├── Uporabnik.java              # tabela uporabnik
-│   │   │   ├── Vloga.java                  # tabela vloga
-│   │   │   ├── StrosekBaza.java            # JpaRepository + findByKategorija
 │   │   │   ├── KategorijaBaza.java         # JpaRepository + kategorije po abecedi
+│   │   │   ├── NacinPlacila.java           # tabela nacin_placila
 │   │   │   ├── NacinPlacilaBaza.java       # JpaRepository + načini plačila po abecedi
+│   │   │   ├── Priliv.java
+│   │   │   ├── PrilivBaza.java 
+│   │   │   ├── Strosek.java                # tabela strosek
+│   │   │   ├── StrosekBaza.java            # JpaRepository + findByKategorija
+│   │   │   ├── Uporabnik.java              # tabela uporabnik
 │   │   │   ├── UporabnikBaza.java          # JpaRepository + iskanje po uporabniškem imenu, zasedenost imena in e-pošte
-│   │   │   └── VlogaBaza.java              # JpaRepository + iskanje po nazivu
+│   │   │   ├── Vloga.java                  # tabela vloga
+│   │   │   ├── VlogaBaza.java              # JpaRepository + iskanje po nazivu
+│   │   │   └── VsotaPoKategoriji.java
+│   │   ├── storitve/
+│   │   │   ├── DnevniLimitOdgovor.java
+│   │   │   ├── IzracunDnevnegaLimita.java
+│   │   │   ├── IzracunStatistike.java
+│   │   │   ├── KategorijaZahteva.java
+│   │   │   ├── PrilivZahteva.java
+│   │   │   ├── RegistracijaZahteva.java
+│   │   │   ├── StatistikaKategorije.java
+│   │   │   ├── StoritevDnevniLimit.java
+│   │   │   ├── StoritevKategorija.java
+│   │   │   ├── StoritevPriliv.java
+│   │   │   ├── StoritevStatistika.java
+│   │   │   ├── StoritevUporabnik.java
+│   │   │   └── UporabnikOdgovor.java 
 │   │   └── config/
 │   │       ├── GesloConfig.java            # bcrypt kodirnik gesel
 │   │       └── CorsConfig.java             # dovoli, da frontend kliče backend
 │   ├── src/main/resources/
 │   │   └── application.properties          # povezava na bazo, Swagger in privzeti uporabnik
+|   ├── src/test/java/com/example/backend/  # unit testi
+│   │   ├── controller/
+│   │   │   ├── KontrolerKategorijaTest.java    
+│   │   │   └── KontrolerUporabnikTest.java
+│   │   └── storitve/
+│   │   │   ├── IzracunDnevnegaLimitaTest.java   #dnevni limit
+│   │   │   ├── IzracunStatistikeTest.java       #statistika
+│   │   │   ├── RegistracijaZahtevaTest.java
+│   │   │   ├── StoritevKategorijaTest.java         
+│   │   │   └── StoritevUporabnikTest.java 
 │   ├── mvnw, mvnw.cmd                      # Maven Wrapper
 │   └── pom.xml                             # knjižnice backenda
 ├── frontend/                               # React aplikacija
@@ -177,6 +207,8 @@ Baza in orodja:
 │   │   ├── App.jsx                         # ogrodje strani, preklop med stroški in registracijo
 │   │   ├── Header.jsx                      # glava strani
 │   │   ├── StranStroski.jsx                # glavna stran: nalaganje podatkov, iskanje, filter, strani
+│   │   ├── barveStatistike.js
+│   │   ├── StranStatistika.jsx 
 │   │   ├── StranRegistracija.jsx           # obrazec za registracijo
 │   │   ├── StranKategorije.jsx             # upravljanje kategorij in podkategorij
 │   │   ├── TabelaStroskov.jsx              # tabela stroškov z gumboma za urejanje in brisanje
@@ -185,6 +217,8 @@ Baza in orodja:
 │   │   ├── OpozoriloLimitModal.jsx         # potrditev shranjevanja ob preseženem dnevnem limitu
 │   │   ├── PoljaStroska.jsx                # polja, skupna obrazcu in oknu za urejanje
 │   │   ├── IzbirniSeznam.jsx               # spustni seznam (kategorije, načini plačila)
+│   │   ├── KarticaDnevniLimit.jsx
+│   │   ├── ObrazecPriliv.jsx
 │   │   ├── pomozneFunkcije.js              # datum, čas, preverjanje obrazca, izpis zneska
 │   │   ├── zaledje.js                      # vsi klici na backend
 │   │   └── index.css                       # stili
@@ -194,9 +228,19 @@ Baza in orodja:
 │   ├── docker-compose.yml                  # zažene PostgreSQL v Dockerju
 │   └── praktikum_baza.sql                  # ustvari tabele in vstavi testne podatke
 ├── docs/
-│   ├── dpu.png                             # diagram primerov uporabe
+│   ├── class_diagram.md
+│   ├── user-stories.md
+│   ├── user-stories_v2.md
+│   ├── DPU                                 # diagram primerov uporabe
+|   │   ├── Primeri_uporabe_PU-01_PU-13.docx
+|   │   ├── Primeri_uporabe_PU-01_PU-13.pdf
+|   │   └── dpu.png
+│   ├── Razredni-diagram
+|   │   └── Class_Diagram.svg
 │   ├── screenshoti/                        # screenshoti testiranja endpointov
-│   └── *_vaja1.MD                          # poročilo vaje
+│   └── brezveze/                           # poročilo vaje
+├── testiranje
+│   └── porocilo_testiranja.md
 └── .env.example                            # predloga za okoljske spremenljivke (podatki za bazo)
 ```
 
