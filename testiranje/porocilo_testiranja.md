@@ -18,7 +18,7 @@ Uporabljene anotacije: `@Test`, `@DisplayName`, `@ParameterizedTest`, `@CsvSourc
 | `zneskiImajoDveDecimalki` | zneski brez decimalk (600, 300, 12) | zneski v odgovoru imajo natanko dve decimalki (`600.00`, `20.00`, `312.00`) | `BigDecimal.equals` primerja tudi število decimalk, pomembno za JSON odgovor |
 | `preostaliDnevi` (parametričen, 7 zagonov) | sedem datumov: prvi/zadnji dan, 28/29/30/31-dnevni meseci, prestopno leto | za vsak datum pravilno število preostalih dni (npr. 1. 11. -> 30; 29. 2. 2028 -> 1) | napake pri dolžini meseca in prestopnem letu so najpogostejše |
 
-## IzracunStatistikeTest (statistika, US-statistika)
+## IzracunStatistikeTest (statistika, US-4)
 **Odgovorni član:** Mojca Ivanovič Kopecky
  
 Testiranje razreda `IzracunStatistike` (seštevanje po kategorijah, odstotki, izbira meseca)\
