@@ -189,16 +189,16 @@ Baza in orodja:
 │   │       └── CorsConfig.java             # dovoli, da frontend kliče backend
 │   ├── src/main/resources/
 │   │   └── application.properties          # povezava na bazo, Swagger in privzeti uporabnik
-|   ├── src/test/java/com/example/backend/  # unit testi
+│   ├── src/test/java/com/example/backend/  # unit testi (JUnit 5 + Mockito)
 │   │   ├── controller/
-│   │   │   ├── KontrolerKategorijaTest.java    
-│   │   │   └── KontrolerUporabnikTest.java
+│   │   │   ├── KontrolerKategorijaTest.java    # endpointi kategorij
+│   │   │   └── KontrolerUporabnikTest.java     # endpoint registracije
 │   │   └── storitve/
-│   │   │   ├── IzracunDnevnegaLimitaTest.java   #dnevni limit
-│   │   │   ├── IzracunStatistikeTest.java       #statistika
-│   │   │   ├── RegistracijaZahtevaTest.java
-│   │   │   ├── StoritevKategorijaTest.java         
-│   │   │   └── StoritevUporabnikTest.java 
+│   │       ├── IzracunDnevnegaLimitaTest.java  # dnevni limit
+│   │       ├── IzracunStatistikeTest.java      # statistika
+│   │       ├── RegistracijaZahtevaTest.java    # preverjanje vnosa registracije
+│   │       ├── StoritevKategorijaTest.java     # upravljanje kategorij
+│   │       └── StoritevUporabnikTest.java      # logika registracije
 │   ├── mvnw, mvnw.cmd                      # Maven Wrapper
 │   └── pom.xml                             # knjižnice backenda
 ├── frontend/                               # React aplikacija
@@ -239,8 +239,8 @@ Baza in orodja:
 |   │   └── Class_Diagram.svg
 │   ├── screenshoti/                        # screenshoti testiranja endpointov
 │   └── brezveze/                           # poročilo vaje
-├── testiranje
-│   └── porocilo_testiranja.md
+├── testiranje/
+│   └── porocilo_testiranja.md              # poročilo o unit testiranju
 └── .env.example                            # predloga za okoljske spremenljivke (podatki za bazo)
 ```
 
@@ -339,6 +339,23 @@ V novem terminalu pojdi v mapo frontend in poženi:
 Ukaz npm install je treba pognati samo prvič. Aplikacijo nato odpreš v brskalniku na **http://localhost:5173**
 
 Vrstni red zagona je pomemben: najprej baza, nato backend, na koncu frontend.
+
+## Testiranje
+
+**Novo:** dodani sta mapa z unit testi zaledja in mapa `testiranje/` s poročilom o testiranju.
+
+- Unit testi so v mapi [backend/src/test/java/com/example/backend/](backend/src/test/java/com/example/backend/) (JUnit 5, Mockito, Spring `@WebMvcTest`).
+- Poročilo (opis testov, odgovorni člani in analiza uspešnosti) je v [testiranje/porocilo_testiranja.md](testiranje/porocilo_testiranja.md).
+
+Testi ne potrebujejo baze ali Dockerja, ker je baza nadomeščena z mock objekti. Poženeš jih v mapi backend:
+
+*mvnw test*
+
+| Član | Funkcionalnost | Testne datoteke |
+|---|---|---|
+| Mojca Ivanovič Kopecky | dnevni limit, statistika | `IzracunDnevnegaLimitaTest`, `IzracunStatistikeTest` |
+| Omar Gušmirović | registracija uporabnika | `RegistracijaZahtevaTest`, `StoritevUporabnikTest`, `KontrolerUporabnikTest` |
+| Patrik Martinec | upravljanje kategorij | `StoritevKategorijaTest`, `KontrolerKategorijaTest` |
 
 ## Navodila za razvijalce
 
