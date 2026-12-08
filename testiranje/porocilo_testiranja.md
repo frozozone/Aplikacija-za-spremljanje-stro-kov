@@ -41,3 +41,51 @@ Uporabljene anotacije: `@Test`, `@DisplayName`
 - **Odkrite napake v kodi:** testi niso odkrili napak v računski logiki. Formule iz uporabniških zgodb (preostali dnevi, dnevni limit, presežki, seštevanje podkategorij, odstotki, preverjanje meseca in leta) delujejo pravilno tudi v robnih primerih (zadnji dan v mesecu, prestopno leto, mesec brez stroškov).
 - **Kaj testi zagotavljajo:** dnevni limit nikoli ni previsok zaradi zaokroževanja navzdol, nikoli ni negativen, presežki so vedno nenegativni in uporabnik dobi jasno napako (400) pri neveljavnem letu ali mesecu.
 - **Kaj ni pokrito z unit testi:** prikazi na frontendu, gre za AC4 in AC5 pri dnevnem limitu ter AC4, AC5, AC7 in AC9 pri statistiki.
+
+## Registracija uporabnika (PU11)
+**Odgovorni član:** Omar Gušmirović
+
+Testi so razdeljeni na tri plasti registracije: preverjanje vnosa, logika storitve in HTTP endpoint. Noben ne potrebuje baze ali zagona celotne aplikacije.\
+Uporabljene anotacije: `@Test`, `@DisplayName`, `@ParameterizedTest`, `@ValueSource`, `@BeforeEach`, `@WebMvcTest`, `@MockBean`, `@Autowired`
+
+### RegistracijaZahtevaTest (preverjanje vnosa)
+Testiranje zapisa `RegistracijaZahteva`: validator preveri anotacije (`@NotBlank`, `@Email`, `@Pattern`, `@Size`) in poenotenje vnosa.
+
+| **Test** | **Vhod** | **Pričakovano** | **Zakaj je pomemben** |
+|:---:|:---:|:---:|:---:|
+| `veljavenVnosNimaNapak` (AC1) | `Luka`, `luka`, `luka@example.com`, `geslo1234` | brez napak | pozitiven primer, pravilen obrazec mora skozi |
+| `imeInEpostaSePretvoritaVMaleCrke` (AC2, AC3) | ` Ana `, ` ANA@example.com ` | `ana`, `ana@example.com` | prepreči, da bi `Ana` in `ana` bila dva različna računa |
+| `presledkiVGesluOstanejo` | geslo ` geslo1234 ` | geslo ostane nespremenjeno | uporabnik se mora kasneje prijaviti s točno tistim, kar je vpisal |
+| `prekratkoGeslo` (AC4) | geslo s 7 znaki | `"Geslo mora imeti vsaj 8 znakov"` | negativen primer, robna dolžina gesla |
+| `manjkajoceIme` (AC6, parametričen, 2 zagona) | `""` in `"   "` | `"Ime je obvezno"` | obvezno polje, tudi kadar vsebuje samo presledke |
+| `neveljavnaEposta` (AC7) | `luka@` | `"E-poštni naslov ni veljaven"` | negativen primer, napačna oblika e-pošte |
+| `neveljavnoUporabniskoIme` (AC8, parametričen, 3 zagoni) | `lu ka`, `lu`, `špela` | sporočilo o dovoljenih znakih in dolžini | presledek, prekratko ime in šumnik niso dovoljeni |
+| `praznoUporabniskoImeJaviSamoEnoNapako` | prazno uporabniško ime | samo `"Uporabniško ime je obvezno"` | uporabnik ne dobi dveh nasprotujočih si sporočil hkrati |
+| `toStringNeIzpiseGesla` | zahteva z geslom `geslo1234` | `toString()` gesla ne vsebuje | varnost, geslo ne sme priti v log |
+
+### StoritevUporabnikTest (logika registracije)
+Testiranje razreda `StoritevUporabnik`: baza je nadomeščena z Mockito mock objekti, kodirnik gesel je pravi bcrypt.
+
+| **Test** | **Vhod** | **Pričakovano** | **Zakaj je pomemben** |
+|:---:|:---:|:---:|:---:|
+| `uspesnaRegistracija` (AC1, AC9) | veljavna zahteva | vloga `Uporabnik`, v bazo se shrani bcrypt hash (`$2a$...`), ki ustreza geslu | geslo se nikoli ne shrani v čisti obliki, vloge si uporabnik ne izbere sam |
+| `zasedenoUporabniskoIme` (AC2) | uporabniško ime že obstaja | 409, `"Uporabniško ime je že zasedeno"`, nič se ne shrani | negativen primer, ni podvojenih računov |
+| `zasedenaEposta` (AC3) | e-pošta že obstaja | 409, `"E-poštni naslov je že v uporabi"`, nič se ne shrani | negativen primer, ena e-pošta pripada enemu računu |
+| `hkratnaRegistracijaVrne409` | baza ob shranjevanju vrne kršitev UNIQUE | 409 namesto 500 | robni primer, dva uporabnika se hkrati registrirata z istim imenom |
+| `gesloZVecKot72BajtiJeZavrnjeno` | 37 × `č` (74 bajtov) | 400, nič se ne shrani | bcrypt upošteva samo prvih 72 bajtov, zato bi daljše geslo tiho odrezal |
+| `gesloZNatanko72BajtiJeSprejeto` | 72 × `a` (72 bajtov) | registracija uspe | robni primer, meja je še dovoljena |
+
+### KontrolerUporabnikTest (endpoint POST /registracija)
+Testiranje razreda `KontrolerUporabnik` z `@WebMvcTest` in `MockMvc`: naloži se samo kontroler, storitev je nadomeščena z `@MockBean`.
+
+| **Test** | **Vhod** | **Pričakovano** | **Zakaj je pomemben** |
+|:---:|:---:|:---:|:---:|
+| `uspehVrne201BrezGeslaInPrezrePoslanoVlogo` (AC1, AC9) | veljavno JSON telo z dodano `vloga: {id: 2}` | 201, vloga `Uporabnik`, v odgovoru ni `geslo` ne `gesloHash` | pravilen HTTP status, geslo ne zapusti strežnika |
+| `neveljavenVnosVrne400InNeKliceStoritve` (AC4) | geslo s 7 znaki | 400, `{"message": "Geslo mora imeti vsaj 8 znakov"}`, storitev ni poklicana | neveljaven vnos se ustavi že pri validaciji |
+| `zasedenoImeVrne409` (AC2) | storitev vrže napako 409 | 409, `{"message": "Uporabniško ime je že zasedeno"}` | frontend dobi napako v pričakovani obliki in jo lahko prikaže |
+
+### ANALIZA USPEŠNOSTI (Omar Gušmirović)
+- **Rezultat:** vseh 18 testnih metod (9 za vnos, 6 za storitev, 3 za endpoint; skupaj 21 zagonov zaradi parametričnih testov) uspešno prehaja (`./mvnw test` -> `BUILD SUCCESS`).
+- **Odkrite napake v kodi:** testi niso odkrili napak v kodi registracije, zato popravki niso bili potrebni. Potrdili so, da varovala, ki so bila v kodo dodana že ob razvoju, delujejo: zavrnitev gesla, daljšega od 72 bajtov, vrnitev 409 namesto 500 pri hkratni registraciji in to, da geslo ni izpisano v `toString()` ali vrnjeno v odgovoru.
+- **Kaj testi zagotavljajo:** geslo se vedno shrani samo kot bcrypt hash, uporabnik dobi vedno vlogo `Uporabnik`, podvojeni računi niso mogoči, ob napačnem vnosu pa uporabnik dobi jasno sporočilo in ustrezen HTTP status (400 ali 409).
+- **Kaj ni pokrito z unit testi:** preverjanje, ali se gesli ujemata (AC5), ki poteka na frontendu in se preveri ročno v brskalniku, ter dejanske omejitve UNIQUE v PostgreSQL, ki so v testih nadomeščene z mock objekti.
