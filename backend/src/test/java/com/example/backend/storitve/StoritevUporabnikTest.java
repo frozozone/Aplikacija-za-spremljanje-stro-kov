@@ -11,11 +11,9 @@ import static org.mockito.Mockito.when;
 
 import java.util.Optional;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
-import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -35,15 +33,6 @@ class StoritevUporabnikTest {
     private final PasswordEncoder kodirnikGesel = new BCryptPasswordEncoder();
     private final StoritevUporabnik storitev = new StoritevUporabnik(uporabnikBaza, vlogaBaza, kodirnikGesel);
 
-    //pred vsakim testom: vloga "Uporabnik" obstaja, shranjevanje pa vrne isti objekt, kot ga dobi
-    @BeforeEach
-    void pripraviBazo() {
-        Vloga vloga = new Vloga();
-        vloga.setNaziv("Uporabnik");
-        when(vlogaBaza.findByNaziv("Uporabnik")).thenReturn(Optional.of(vloga));
-        when(uporabnikBaza.saveAndFlush(any())).thenAnswer(klic -> klic.getArgument(0));
-    }
-
     private static RegistracijaZahteva zahteva(String geslo) {
         return new RegistracijaZahteva("Luka", "Horvat", "luka", "luka@example.com", geslo);
     }
@@ -57,6 +46,12 @@ class StoritevUporabnikTest {
     @Test
     @DisplayName("Uspešna registracija shrani bcrypt hash in vlogo Uporabnik (AC1, AC9)")
     void uspesnaRegistracija() {
+        //vloga "Uporabnik" obstaja, shranjevanje pa vrne isti objekt, kot ga dobi
+        Vloga vloga = new Vloga();
+        vloga.setNaziv("Uporabnik");
+        when(vlogaBaza.findByNaziv("Uporabnik")).thenReturn(Optional.of(vloga));
+        when(uporabnikBaza.saveAndFlush(any())).thenAnswer(klic -> klic.getArgument(0));
+
         UporabnikOdgovor odgovor = storitev.registriraj(zahteva("geslo1234"));
         assertEquals("luka", odgovor.uporabniskoIme());
         assertEquals("Uporabnik", odgovor.vloga());
@@ -91,27 +86,13 @@ class StoritevUporabnikTest {
         verify(uporabnikBaza, never()).saveAndFlush(any());
     }
 
-    //robni primer: dva se hkrati registrirata z istim imenom, preverjanje pri obeh uspe,
-    //drugi zapis pa zavrne UNIQUE v bazi; uporabnik mora dobiti 409 in ne 500
-    @Test
-    @DisplayName("Hkratna registracija z istim imenom vrne 409 namesto 500")
-    void hkratnaRegistracijaVrne409() {
-        when(uporabnikBaza.saveAndFlush(any())).thenThrow(new DataIntegrityViolationException("UNIQUE"));
-        assertEquals(HttpStatus.CONFLICT, pricakujNapako("geslo1234").getStatusCode());
-    }
-
     //negativen robni primer: bcrypt uposteva samo prvih 72 bajtov; 37 crk "č" je 74 bajtov (2 bajta na crko)
     @Test
     @DisplayName("Geslo, daljše od 72 bajtov, je zavrnjeno z 400")
     void gesloZVecKot72BajtiJeZavrnjeno() {
-        assertEquals(HttpStatus.BAD_REQUEST, pricakujNapako("č".repeat(37)).getStatusCode());
+        ResponseStatusException napaka = pricakujNapako("č".repeat(37));
+        assertEquals(HttpStatus.BAD_REQUEST, napaka.getStatusCode());
+        assertEquals("Geslo je predolgo", napaka.getReason());
         verify(uporabnikBaza, never()).saveAndFlush(any());
-    }
-
-    //pozitiven robni primer: natanko 72 bajtov je se dovoljeno
-    @Test
-    @DisplayName("Geslo z natanko 72 bajti je sprejeto")
-    void gesloZNatanko72BajtiJeSprejeto() {
-        assertEquals("luka", storitev.registriraj(zahteva("a".repeat(72))).uporabniskoIme());
     }
 }

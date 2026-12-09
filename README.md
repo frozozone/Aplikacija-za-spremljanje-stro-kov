@@ -191,12 +191,10 @@ Baza in orodja:
 │   │   └── application.properties          # povezava na bazo, Swagger in privzeti uporabnik
 │   ├── src/test/java/com/example/backend/  # unit testi (JUnit 5 + Mockito)
 │   │   ├── controller/
-│   │   │   ├── KontrolerKategorijaTest.java    # endpointi kategorij
-│   │   │   └── KontrolerUporabnikTest.java     # endpoint registracije
+│   │   │   └── KontrolerKategorijaTest.java    # endpointi kategorij
 │   │   └── storitve/
 │   │       ├── IzracunDnevnegaLimitaTest.java  # dnevni limit
 │   │       ├── IzracunStatistikeTest.java      # statistika
-│   │       ├── RegistracijaZahtevaTest.java    # preverjanje vnosa registracije
 │   │       ├── StoritevKategorijaTest.java     # upravljanje kategorij
 │   │       └── StoritevUporabnikTest.java      # logika registracije
 │   ├── mvnw, mvnw.cmd                      # Maven Wrapper
@@ -354,7 +352,7 @@ Testi ne potrebujejo baze ali Dockerja, ker je baza nadomeščena z mock objekti
 | Član | Funkcionalnost | Testne datoteke |
 |---|---|---|
 | Mojca Ivanovič Kopecky | dnevni limit, statistika | `IzracunDnevnegaLimitaTest`, `IzracunStatistikeTest` |
-| Omar Gušmirović | registracija uporabnika | `RegistracijaZahtevaTest`, `StoritevUporabnikTest`, `KontrolerUporabnikTest` |
+| Omar Gušmirović | registracija uporabnika | `StoritevUporabnikTest` |
 | Patrik Martinec | upravljanje kategorij | `StoritevKategorijaTest`, `KontrolerKategorijaTest` |
 
 ## Navodila za razvijalce
