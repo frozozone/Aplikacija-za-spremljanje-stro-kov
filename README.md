@@ -342,7 +342,7 @@ Vrstni red zagona je pomemben: najprej baza, nato backend, na koncu frontend.
 
 ## Testiranje
 
-**Novo:** dodani sta mapa z unit testi zaledja in mapa `testiranje/` s poročilom o testiranju.
+**Enotski testi zaledja:** testi so urejeni po paketih funkcionalnosti v mapi `backend/src/test/java/com/example/backend/`, poročilo o testiranju pa je v novi mapi `testiranje/`.
 
 - Unit testi so v mapi [backend/src/test/java/com/example/backend/](backend/src/test/java/com/example/backend/) (JUnit 5, Mockito, Spring `@WebMvcTest`).
 - Poročilo (opis testov, odgovorni člani in analiza uspešnosti) je v [testiranje/porocilo_testiranja.md](testiranje/porocilo_testiranja.md).

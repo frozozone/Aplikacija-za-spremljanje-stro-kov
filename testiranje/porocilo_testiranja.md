@@ -89,3 +89,41 @@ Testiranje razreda `KontrolerUporabnik` z `@WebMvcTest` in `MockMvc`: naloži se
 - **Odkrite napake v kodi:** testi niso odkrili napak v kodi registracije, zato popravki niso bili potrebni. Potrdili so, da varovala, ki so bila v kodo dodana že ob razvoju, delujejo: zavrnitev gesla, daljšega od 72 bajtov, vrnitev 409 namesto 500 pri hkratni registraciji in to, da geslo ni izpisano v `toString()` ali vrnjeno v odgovoru.
 - **Kaj testi zagotavljajo:** geslo se vedno shrani samo kot bcrypt hash, uporabnik dobi vedno vlogo `Uporabnik`, podvojeni računi niso mogoči, ob napačnem vnosu pa uporabnik dobi jasno sporočilo in ustrezen HTTP status (400 ali 409).
 - **Kaj ni pokrito z unit testi:** preverjanje, ali se gesli ujemata (AC5), ki poteka na frontendu in se preveri ročno v brskalniku, ter dejanske omejitve UNIQUE v PostgreSQL, ki so v testih nadomeščene z mock objekti.
+
+## Upravljanje kategorij (PU10)
+**Odgovorni član:** Patrik Martinec
+
+Testi preverjajo poslovno logiko razreda `StoritevKategorija` z mock repozitoriji ter HTTP odgovore kontrolerja `KontrolerKategorija` z `MockMvc`. S tem ločeno preverimo pravila in statusne kode, ne da bi za unit teste potrebovali PostgreSQL ali Docker.\
+Uporabljene anotacije: `@Test`, `@DisplayName`, `@ParameterizedTest`, `@ValueSource`, `@ExtendWith`, `@Mock`, `@InjectMocks`, `@WebMvcTest`, `@MockBean`, `@Autowired`
+
+### StoritevKategorijaTest (poslovna logika)
+
+| **Test** | **Vhod** | **Pričakovano** | **Zakaj je pomemben** |
+|:---:|:---:|:---:|:---:|
+| `dodajObrezeImeInShraniGlavnoKategorijo` | ime z odvečnimi presledki, brez nadrejene kategorije | shrani glavno kategorijo z obrezanim imenom | prepreči shranjevanje odvečnih presledkov |
+| `dodajZavrnePodvojenoImeNeGledeNaVelikostCrk` | ime, ki že obstaja, z drugačno velikostjo črk | HTTP 409, shranjevanje se ne izvede | zagotavlja unikatnost imen |
+| `preimenujShraniNovoImeInOhraniNadrejenoKategorijo` | obstoječa kategorija in novo prosto ime | novo ime se shrani, hierarhija ostane enaka | stroški so še naprej povezani z istim zapisom kategorije |
+| `dodajNeDovoliPodkategorijePodPodkategorijo` | nadrejeni ID, ki pripada podkategoriji | HTTP 400, zapis se ne shrani | preprečuje več kot dva nivoja hierarhije |
+| `izbrisiZavrneKategorijoKiSeUporabljaVStroskuPodkategorije` | glavna kategorija s stroškom v podkategoriji | HTTP 409, brisanje se ne izvede | zaščiti kategorije, ki so posredno v uporabi |
+| `izbrisiZavrneGlavnoKategorijoKiImaPodkategorije` | glavna kategorija s podkategorijo | HTTP 409, brisanje se ne izvede | preprečuje osirotele podkategorije |
+| `dodajPodkategorijoPodObstojecoGlavnoKategorijo` | ime in ID obstoječe glavne kategorije | podkategorija se shrani s pravilno povezavo | preverja uspešen vnos drugega nivoja |
+| `neveljavnoImeZavrneDodajanje` (parametričen, 3 zagoni) | prazno, presledki ali en znak | HTTP 400, zapis se ne shrani | preverja obveznost imena in najmanjšo dolžino |
+| `neobstojecaNadrejenaKategorijaVrne404` | neobstoječ nadrejeni ID | HTTP 404, zapis se ne shrani | preprečuje povezavo na neobstoječ zapis |
+| `izbrisiNeuporabljenoKategorijo` | kategorija brez stroškov in podkategorij | kategorija se izbriše | pozitiven primer varnega brisanja |
+
+### KontrolerKategorijaTest (HTTP endpointi)
+
+| **Test** | **Vhod** | **Pričakovano** | **Zakaj je pomemben** |
+|:---:|:---:|:---:|:---:|
+| `dodajVrne201InKategorijo` | veljavno JSON telo za dodajanje | HTTP 201 in podatki nove kategorije | preverja pogodbo endpointa POST |
+| `neveljavnoImeVrne400` | ime, sestavljeno samo iz presledkov | HTTP 400 z JSON sporočilom, storitev ni poklicana | validacija ustavi neveljaven zahtevek |
+| `preimenovanjeVrne200` | veljavno ime in ID kategorije | HTTP 200 s posodobljenim imenom | preverja pogodbo endpointa PUT |
+| `konfliktPriBrisanjuSeVrneKot409` | storitev zavrne brisanje | HTTP 409 z JSON sporočilom | preverja posredovanje poslovne napake |
+| `uspesnoBrisanjeVrne204` | ID obstoječe kategorije | HTTP 204 brez telesa | preverja pogodbo endpointa DELETE |
+| `prikazKategorijVrne200` | zahteva GET za seznam | HTTP 200 s seznamom kategorij | varuje pregled šifranta, ki ga uporablja frontend |
+
+### ANALIZA USPEŠNOSTI (Patrik Martinec)
+- **Rezultat:** vseh 16 testnih metod za kategorije (10 za storitev in 6 za kontroler; 18 zagonov skupaj zaradi treh vnosov parametričnega testa) uspešno prehaja.
+- **Odkrite napake v kodi:** testi niso odkrili dodatnih napak v pravilih kategorij, zato popravek produkcijske kode ni bil potreben.
+- **Kaj testi zagotavljajo:** pokriti so pozitivni in negativni scenariji dodajanja, preimenovanja, brisanja, unikatnosti imen, hierarhije ter statusnih kod 201, 200, 204, 400, 404 in 409.
+- **Kaj ni pokrito z unit testi:** dejanske omejitve tujih ključev in unikatnosti v PostgreSQL so nadomeščene z mock repozitoriji; integracija z resnično bazo in ročni pregled uporabniškega vmesnika se preverita ločeno.
