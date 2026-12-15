@@ -129,7 +129,7 @@ Zneski veljajo za uporabnika `ana` in testne podatke iz `praktikum_baza.sql`, vk
 4 – strinjam se\
 5 – popolnoma se strinjam
  
-**Oceno smo izvedli ročno:** Omar, Mojca in Patrik (15. 12. 2026)
+**Oceno smo izvedli ročno:** Omar, Mojca (15. 12. 2026)
  
 ### Precise - natančnost (P)
 _P1 Dependency Control_: odvisnosti, predpostavke, omejitve, tveganja\
@@ -156,7 +156,7 @@ _C2 Implementation-Planning Information_: tehnični kontekst, razdelitev dela, s
 | C1.1 Behavioral Product Specification | **4** | Kriteriji AC1-AC14 so v obliki _Given/When/Then_ in opisujejo kaj uporabnik vidi, ne piše pa, da vsebujejo nekatere podrobnosti vmesnika (npr. imena zavihkov) |
 | C1.2 Separation of Product & Project Concerns | **3** | Sprejemni kriteriji so ločeni od Podrobnosti implementacije, ne piše pa da so sprint, zahtevnost in odgovorni v isti datoteki kot uporabniška zgodba, kriteriji pa so združeni po sklopih nalog in ne po funkcijah izdelka |
 | C1.3 Traceable Transition to Implementation | **4** | Pri nalogah 1-8 je zapisano, katere AC pokriva, tudi v razdelku Testi je opisano kako bomo preverili posamezne kriterije, ni pa jasno kateri del kriterija pripada kateri nalogi, kadar se prekriva več nalog |
-| C2.1 Technical Context & Implementation Foundations | **4** | Zapisani so endpointi, parametri, JSON primeri, poizvedbe, razredi, komponente in funkcije v `zaledje.js`, ne piše pa o verziji Jave 21, `pom.xml` in Dockerju |
+| C2.1 Technical Context & Implementation Foundations | **4** | Zapisani so endpointi, parametri, JSON primeri, poizvedbe, razredi, komponente in funkcije v `zaledje.js`, ne piše pa o verziji Jave 21, `pom.xml` |
 | C2.2 Implementation Planning & Task Organization | **4** | Devet nalog ima odgovornega člana, issue, zahtevnosti, utemeljitev in odvisnosti, delo je razdeljeno enakomerno, ne piše pa do kdaj mora biti posamezna naloga narejena |
 | C2.3 Requirements-to-Implementation Traceability | **4** | Razdelek Testi poveže AC z razredi in loči Swagger (AC2) od ročnega preverjanja (AC3, AC13, AC14), ne piše pa, kako se avtomatsko preverijo kriteriji na frontendu |
 | C2.4 Implementation Data Models & Evolution Planning | **3** | Piše, da nove tabele ni, katere uporabljamo in kakšne so JSON oblike odgovorov, ne piše pa o stolpcih in tipih podatkov, spremembe podatkov pa so urejene samo s ponovnim ustvarjanjem containerja |
