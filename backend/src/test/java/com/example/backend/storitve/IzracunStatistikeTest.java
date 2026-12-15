@@ -1,13 +1,10 @@
 package com.example.backend.storitve;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.util.List;
+import java.util.stream.Stream;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -17,6 +14,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
 
 import com.example.backend.entitete.VsotaPoKategoriji;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 class IzracunStatistikeTest {
     private static final YearMonth TEKOCI_MESEC = YearMonth.of(2026, 12);
@@ -154,5 +153,89 @@ class IzracunStatistikeTest {
         String sporocilo = "Podati je treba leto in mesec skupaj (ali nobenega od njiju)";
         preveriNapako(2026, null, sporocilo);
         preveriNapako(null, 6, sporocilo);
+    }
+
+    private static List<VsotaPoKategoriji> april2026() {
+        return List.of(
+                pod(18, "Najemnina", 4, "Stanovanje in gospodinjstvo", "320.00"),
+                pod(15, "Javni prevoz", 2, "Prevoz", "38.00"),
+                pod(20, "Internet", 5, "Naročnine in komunikacije", "29.99"),
+                pod(11, "Trgovina", 1, "Hrana in pijača", "55.00")
+        );
+    }
+
+    //vrstice za maj 2026 (testni podatki N1)
+    private static List<VsotaPoKategoriji> maj2026() {
+        return List.of(
+                pod(18, "Najemnina", 4, "Stanovanje in gospodinjstvo", "320.00"),
+                pod(15, "Javni prevoz", 2, "Prevoz", "38.00"),
+                pod(19, "Elektrika", 4, "Stanovanje in gospodinjstvo", "38.80"),
+                pod(20, "Internet", 5, "Naročnine in komunikacije", "29.99"),
+                pod(21, "Telefon", 5, "Naročnine in komunikacije", "15.00"),
+                pod(11, "Trgovina", 1, "Hrana in pijača", "60.00"),
+                pod(12, "Restavracije", 1, "Hrana in pijača", "30.00"),
+                pod(17, "Kino in koncerti", 3, "Zabava", "19.00"),
+                glavna(10, "Drugo", "25.00")
+        );
+    }
+
+    @Test
+    @DisplayName("AC1: obdobje april do junij 2026 - 10 kategorij, skupaj 1856,81 €")
+    void obdobjeTriMeseci() {
+        List<VsotaPoKategoriji> vrstice = Stream.of(april2026(), maj2026(), junij2026()).flatMap(List::stream).toList();
+        List<StatistikaKategorije> s = IzracunStatistike.izracunaj(vrstice);
+        assertEquals(10, s.size());
+        preveriVrstico(s.get(0), "Stanovanje in gospodinjstvo", "1040.00", "56.0");
+        preveriVrstico(s.get(1), "Hrana in pijača", "251.35", "13.5");
+        BigDecimal skupaj = s.stream().map(StatistikaKategorije::vsota).reduce(BigDecimal.ZERO, BigDecimal::add);
+        assertEquals(znesek("1856.81"), skupaj);
+    }
+
+    @Test
+    @DisplayName("AC2: obdobje 31. 5. do 1. 6. 2026 - skupaj 383,00 € (računski del)")
+    void obdobjeDvaDni() { //da sta oba robna dneva vkljucena, zagotovi poizvedba v bazi (preveri se v Swaggerju)
+        List<StatistikaKategorije> s = IzracunStatistike.izracunaj(List.of(
+                glavna(10, "Drugo", "25.00"),
+                pod(18, "Najemnina", 4, "Stanovanje in gospodinjstvo", "320.00"),
+                pod(15, "Javni prevoz", 2, "Prevoz", "38.00")
+        ));
+        assertEquals(3, s.size());
+        preveriVrstico(s.get(0), "Stanovanje in gospodinjstvo", "320.00", "83.6");
+        preveriVrstico(s.get(1), "Prevoz", "38.00", "9.9");
+        preveriVrstico(s.get(2), "Drugo", "25.00", "6.5");
+    }
+
+    @Test
+    @DisplayName("Veljavno obdobje ne vrne napake")
+    void veljavnoObdobje() {
+        assertDoesNotThrow(() -> IzracunStatistike.preveriObdobje(LocalDate.of(2026, 4, 1), LocalDate.of(2026, 6, 30)));
+    }
+
+    @Test
+    @DisplayName("Isti dan za začetek in konec je dovoljen")
+    void istiDanZaZacetekInKonec() {
+        assertDoesNotThrow(() -> IzracunStatistike.preveriObdobje(LocalDate.of(2026, 6, 1), LocalDate.of(2026, 6, 1)));
+    }
+
+    private static void preveriNapakoObdobja(LocalDate od, LocalDate doDatuma, String sporocilo) {
+        ResponseStatusException napaka = assertThrows(ResponseStatusException.class,
+                () -> IzracunStatistike.preveriObdobje(od, doDatuma));
+        assertEquals(HttpStatus.BAD_REQUEST, napaka.getStatusCode());
+        assertEquals(sporocilo, napaka.getReason());
+    }
+
+    @Test
+    @DisplayName("AC4: začetni datum je po končnem datumu - 400")
+    void zacetekPoKoncu() {
+        preveriNapakoObdobja(LocalDate.of(2026, 6, 30), LocalDate.of(2026, 4, 1), "Začetni datum ne sme biti po končnem.");
+    }
+
+    @Test
+    @DisplayName("Manjkajoč začetni ali končni datum vrne 400")
+    void manjkajocDatum() {
+        String sporocilo = "Podati je treba začetni in končni datum.";
+        preveriNapakoObdobja(null, LocalDate.of(2026, 6, 1), sporocilo);
+        preveriNapakoObdobja(LocalDate.of(2026, 6, 1), null, sporocilo);
+        preveriNapakoObdobja(null, null, sporocilo);
     }
 }
