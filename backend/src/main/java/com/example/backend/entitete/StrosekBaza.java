@@ -1,14 +1,14 @@
 package com.example.backend.entitete;
 
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.List;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
-
-import java.math.BigDecimal;
-import java.time.LocalDate;
-import java.util.List;
 
 public interface StrosekBaza extends JpaRepository<Strosek, Long> {
     boolean existsByKategorija_Id(Long kategorijaId);
@@ -37,4 +37,13 @@ public interface StrosekBaza extends JpaRepository<Strosek, Long> {
         GROUP BY k.id, k.naziv, n.id, n.naziv
         """)
     List<VsotaPoKategoriji> vsotaPoKategorijah(@Param("uporabnikId") Long uporabnikId, @Param("od") LocalDate od, @Param("do") LocalDate doDatuma);
+
+    //vsota stroskov uporabnika med dvema datumoma (vkljucno), locena po mesecih
+    @Query("""
+    SELECT new com.example.backend.entitete.VsotaPoMesecu(MONTH(s.datum), SUM(s.znesek))
+    FROM Strosek s
+    WHERE s.uporabnik.id = :uporabnikId AND s.datum BETWEEN :od AND :do
+    GROUP BY MONTH(s.datum)
+    """)
+    List<VsotaPoMesecu> vsotaPoMesecih(@Param("uporabnikId") Long uporabnikId, @Param("od") LocalDate od, @Param("do") LocalDate doDatuma);
 }

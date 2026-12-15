@@ -1,5 +1,6 @@
 package com.example.backend.storitve;
 
+import java.time.LocalDate;
 import java.time.YearMonth;
 import java.util.List;
 
@@ -12,6 +13,7 @@ import com.example.backend.entitete.StrosekBaza;
 import com.example.backend.entitete.Uporabnik;
 import com.example.backend.entitete.UporabnikBaza;
 import com.example.backend.entitete.VsotaPoKategoriji;
+import com.example.backend.entitete.VsotaPoMesecu;
 
 //zbere stroske uporabnika za izbran mesec in jih preda izracunu (tukaj ni racunanja, da ostane izracun locen in testabilen)
 @Service
@@ -36,6 +38,15 @@ public class StoritevStatistika {
                 uporabnik.getId(), izbraniMesec.atDay(1), izbraniMesec.atEndOfMonth());
         return IzracunStatistike.izracunaj(vsote);
     }
+
+        //skupna poraba po mesecih izbranega leta, leto je lahko null (potem velja tekoce)
+    public StatistikaMesecev izracunajMesece(Integer leto) {
+        int izbranoLeto = IzracunMesecev.izberiLeto(leto, LocalDate.now().getYear());
+        Uporabnik uporabnik = poisciPrivzetegaUporabnika();
+        List<VsotaPoMesecu> vrstice = strosekBaza.vsotaPoMesecih(
+                uporabnik.getId(), LocalDate.of(izbranoLeto, 1, 1), LocalDate.of(izbranoLeto, 12, 31));
+        return IzracunMesecev.izracunaj(vrstice);
+    }  
 
     private Uporabnik poisciPrivzetegaUporabnika() {
         return uporabnikBaza.findByUporabniskoIme(privzetiUporabnik)
