@@ -1,7 +1,7 @@
 # Scrum v1: US-7 Statistične analize porabe
  
-**GitHub Issue (zgodba):** [#37](https://github.com/frozozone/Aplikacija-za-spremljanje-stro-kov/issues/37)\
-**GitHub Project (tabla):** [TODO](TODO)\
+**GitHub Issue:** [#37](https://github.com/frozozone/Aplikacija-za-spremljanje-stro-kov/issues/37)\
+**GitHub Project:** [Projekt za vajo 10](https://github.com/users/frozozone/projects/1)\
 **Sprint:** 15. 12. 2026 – 16. 12. 2026\
 **Cilj sprinta:** uporabnik lahko pregleda porabo za poljubno obdobje ter primerja porabo med meseci in kategorijami.\
 **Prioriteta:** Should Have\
@@ -15,12 +15,12 @@ Osnutek specifikacije je pripravljen s pomočjo AI, pregledala in dopolnila ga j
  
 ## Obseg
  
-**Že narejeno (US-4, [#20](https://github.com/frozozone/Aplikacija-za-spremljanje-stro-kov/issues/20)):** tabela in obročni graf porabe po kategorijah za en izbrani mesec. To ni del tega sprinta.
+**Že narejeno (US-4, [#20](https://github.com/frozozone/Aplikacija-za-spremljanje-stro-kov/issues/20)):** Obstoječi prikaz tabele in obročnega grafa za izbrani mesec smo prestavili v zavihek `Mesec`. To ni del tega sprinta.
  
 **Novo v tem sprintu:**
-- **Mojca: Obdobja** – poraba po kategorijah za več mesecev ali poljubno obdobje
-- **Omar: Primerjava mesecev** – skupna poraba po mesecih izbranega leta
-- **Patrik: Primerjava kategorij** – poraba po kategorijah v dveh izbranih mesecih
+- **Mojca: Obdobja** (nalogi 3 in 4) - poraba po kategorijah za več mesecev ali poljubno obdobje
+- **Omar: Primerjava mesecev** (nalogi 5 in 6) – skupna poraba po mesecih izbranega leta
+- **Patrik: Primerjava kategorij** (nalogi 7 in 8) – poraba po kategorijah v dveh izbranih mesecih
  
 **Ni v obsegu:** napovedi porabe, izvoz podatkov, primerjava z drugimi uporabniki.
  
@@ -28,21 +28,21 @@ Osnutek specifikacije je pripravljen s pomočjo AI, pregledala in dopolnila ga j
  
 | Issue | Naloga | Odgovorni | Zahtevnost | Odvisno od |
 |:---:|---|---|:---:|:---:|
-| [#TODO](TODO) | **Vsi 1** Testni podatki za leto 2026 | Patrik Martinec | TODO | – |
-| [#TODO](TODO) | **Vsi 2** Frontend: stran Statistika z zavihki Mesec, Obdobje, Po mesecih, Primerjava | Mojca Ivanovič Kopecky | TODO | – |
-| [#TODO](TODO) | **Mojca 1** Backend: poraba po kategorijah za obdobje od–do, s testi | Mojca Ivanovič Kopecky | TODO | – |
-| [#TODO](TODO) | **Mojca 2** Frontend: izbira obdobja ter prikaz tabele in grafa | Mojca Ivanovič Kopecky | TODO | Vsi 2, Mojca 1 |
-| [#38](https://github.com/frozozone/Aplikacija-za-spremljanje-stro-kov/issues/38) | **Omar 1** Backend: skupna poraba po mesecih izbranega leta, s testi | Omar Gušmirović | TODO | – |
-| [#39](https://github.com/frozozone/Aplikacija-za-spremljanje-stro-kov/issues/39) | **Omar 2** Frontend: stolpčni graf po mesecih in povprečje | Omar Gušmirović | TODO | Vsi 2, Omar 1 |
-| [#TODO](TODO) | **Patrik 1** Backend: primerjava kategorij med dvema mesecema, s testi | Patrik Martinec | TODO | – |
-| [#TODO](TODO) | **Patrik 2** Frontend: tabela primerjave z razliko v € in % | Patrik Martinec | TODO | Vsi 2, Patrik 1 |
-| [#40](https://github.com/frozozone/Aplikacija-za-spremljanje-stro-kov/issues/40) | **Vsi 3** Posodobitev README (ključne funkcionalnosti, omejitve, PU6, povezava do te datoteke) | Omar Gušmirović | TODO | Mojca 2, Omar 2, Patrik 2 |
+| [#TODO](TODO) | **Naloga 1** Testni podatki za leto 2026 | Patrik Martinec | TODO | – |
+| [#42](https://github.com/frozozone/Aplikacija-za-spremljanje-stro-kov/issues/42) | **Naloga 2** Frontend: stran `Statistika` z zavihki `Mesec`, `Obdobje`, `Po mesecih`, `Primerjava` | Mojca Ivanovič Kopecky | TODO | – |
+| [#43](https://github.com/frozozone/Aplikacija-za-spremljanje-stro-kov/issues/43) | **Naloga 3** Backend: poraba po kategorijah za obdobje od–do, s testi | Mojca Ivanovič Kopecky | TODO | Naloga 1 (samo za Swagger) |
+| [#44](https://github.com/frozozone/Aplikacija-za-spremljanje-stro-kov/issues/44) | **Naloga 4** Frontend: izbira obdobja ter prikaz tabele in grafa | Mojca Ivanovič Kopecky | TODO | Naloge 1, 2, 3 |
+| [#38](https://github.com/frozozone/Aplikacija-za-spremljanje-stro-kov/issues/38) | **Naloga 5** Backend: skupna poraba po mesecih izbranega leta, s testi | Omar Gušmirović | TODO | Naloga 1 (samo za Swagger) |
+| [#39](https://github.com/frozozone/Aplikacija-za-spremljanje-stro-kov/issues/39) | **Naloga 6** Frontend: stolpčni graf po mesecih in povprečje | Omar Gušmirović | TODO | Naloge 1, 2, 5 |
+| [#TODO](TODO) | **Naloga 7** Backend: primerjava kategorij med dvema mesecema, s testi | Patrik Martinec | TODO | Naloga 1 (samo za Swagger) |
+| [#TODO](TODO) | **Naloga 8** Frontend: tabela primerjave z razliko v € in % | Patrik Martinec | TODO | Naloge 1, 2, 7 |
+| [#40](https://github.com/frozozone/Aplikacija-za-spremljanje-stro-kov/issues/40) | **Naloga 9** Posodobitev README (ključne funkcionalnosti, omejitve, PU6, povezava do te datoteke) | Omar Gušmirović | TODO | Naloge 4, 6, 8 |
  
 ## Sprejemni kriteriji
  
-Zneski veljajo za uporabnika `ana` in testne podatke iz `praktikum_baza.sql`, vključno z nalogo Vsi 1.
+Zneski veljajo za uporabnika `ana` in testne podatke iz `praktikum_baza.sql`, vključno z nalogo 1.
  
-### Mojca: Obdobja
+### Mojca: Obdobja (nalogi 3 in 4)
  
 - **AC1: Poljubno obdobje**\
   **_Given:_** ana ima stroške v aprilu, maju in juniju 2026\
@@ -69,7 +69,7 @@ Zneski veljajo za uporabnika `ana` in testne podatke iz `praktikum_baza.sql`, vk
   **_When:_** izbere obdobje od 1. 1. 2026 do 31. 1. 2026\
   **_Then:_** namesto tabele in grafa piše `Za prikaz statistike ni dovolj podatkov.`
  
-### Omar: Primerjava mesecev
+### Omar: Primerjava mesecev (nalogi 5 in 6)
  
 - **AC6: Graf po mesecih**\
   **_Given:_** ana ima stroške v aprilu, maju in juniju 2026\
@@ -86,7 +86,7 @@ Zneski veljajo za uporabnika `ana` in testne podatke iz `praktikum_baza.sql`, vk
   **_When:_** izbere leto `2020`\
   **_Then:_** namesto grafa piše `Za prikaz statistike ni dovolj podatkov.`
  
-### Patrik: Primerjava kategorij
+### Patrik: Primerjava kategorij (nalogi 7 in 8)
  
 - **AC9: Primerjava dveh mesecev**\
   **_Given:_** ana ima stroške v maju in juniju 2026\
@@ -108,7 +108,7 @@ Zneski veljajo za uporabnika `ana` in testne podatke iz `praktikum_baza.sql`, vk
   **_When:_** uporabnik tudi kot drugi mesec izbere junij 2026\
   **_Then:_** v rdečem besedilu piše `Izberite dva različna meseca.`, zahteva se na backend ne pošlje; neposreden klic v Swaggerju vrne 400 z istim sporočilom
  
-### Skupno
+### Skupno (naloga 2)
  
 - **AC13: Strežnik ne odgovori (napaka)**\
   **_Given:_** backend ne teče\
@@ -124,19 +124,22 @@ Zneski veljajo za uporabnika `ana` in testne podatke iz `praktikum_baza.sql`, vk
  
 ### Baza
 - Nove tabele ni, bere se obstoječa tabela `strosek`, povezana s `kategorija`.
-- Vsi 1: v `praktikum_baza.sql` se dodajo stroški za vse mesece leta 2026 razen januarja, ki ostane prazen zaradi AC5. Stroški za junij 2026 ostanejo enaki, ker se nanje opirajo kriteriji in testi iz US-4.
+- **Naloga 1:** v `praktikum_baza.sql` se dodajo stroški za vse mesece leta 2026 razen januarja, ki ostane prazen zaradi AC5. Stroški za junij 2026 ostanejo enaki, ker se nanje opirajo kriteriji in testi iz US-4.
 - Skripta se požene samo, ko Docker prvič ustvari container, zato ga mora po tej spremembi vsak ustvariti na novo.
  
 ### Backend
  
 Vsak del ima svoj endpoint, obstoječi `GET /statistika` se ne spremeni.
  
-**Mojca 1:** `GET /statistika/obdobje?od=2026-04-01&do=2026-06-30`
-- Vrne enako obliko kot `GET /statistika`: seznam `kategorijaId`, `kategorija`, `vsota`, `odstotek`.
+**Naloga 3 (obdobje):** `GET /statistika/obdobje?od=2026-04-01&do=2026-06-30`
+- Vrne enako obliko kot `GET /statistika`: `seznam kategorijaId`, `kategorija`, `vsota`, `odstotek`.
 - Uporabi obstoječo poizvedbo `vsotaPoKategorijah(uporabnikId, od, do)` in `IzracunStatistike.izracunaj`.
 - `do` je v Javi rezervirana beseda, zato `@RequestParam("do") LocalDate doDatuma`.
+- Prvi in zadnji dan sta vključena (pogoj `>= od` in `<= do` v poizvedbi, AC2).
+- Če je `od` po `do`, vrne 400 s sporočilom `Začetni datum ne sme biti po končnem.` prek `ObravnavaNapak.java` (AC4).
+- Če v obdobju ni stroškov, vrne prazen seznam, ne napake (AC5).
  
-**Omar 1:** `GET /statistika/meseci?leto=2026`
+**Naloga 5 (meseci):** `GET /statistika/meseci?leto=2026`
 ```json
 {
   "meseci": [{"mesec": 1, "vsota": 0.00}, {"mesec": 4, "vsota": 442.99}],
@@ -147,7 +150,7 @@ Vsak del ima svoj endpoint, obstoječi `GET /statistika` se ne spremeni.
 - Nova poizvedba v `StrosekBaza.java`: vsota zneskov uporabnika za izbrano leto, združena po mesecu. Manjkajoče mesece z 0 dopolni izračun.
 - `povprecje = vsota leta / število mesecev s stroški`, na 2 decimalki; če stroškov ni, je 0.
  
-**Patrik 1:** `GET /statistika/primerjava?mesecA=2026-05&mesecB=2026-06`
+**Naloga 7 (primerjava):** `GET /statistika/primerjava?mesecA=2026-05&mesecB=2026-06`
 ```json
 [
   {"kategorijaId": 2, "kategorija": "Prevoz", "znesekA": 38.00, "znesekB": 141.80, "razlika": 103.80, "sprememba": 273.2},
@@ -158,22 +161,23 @@ Vsak del ima svoj endpoint, obstoječi `GET /statistika` se ne spremeni.
 - `razlika = znesekB − znesekA`, `sprememba = razlika / znesekA * 100` na 1 decimalko; če je `znesekA` enak 0, je `null`.
 - Pri enako veliki spremembi se vrstici uredita po nazivu.
  
-**Skupno:**
+**Skupno (naloge 3, 5 in 7):**
 - Manjkajoč ali neveljaven parameter vrne 400 z `{"message": "..."}` prek obstoječe `ObravnavaNapak.java`. Parametri so zato `required = false` in jih preveri koda, enako kot pri `GET /statistika`.
-- Izračuna Omar 1 in Patrik 1 sta v svojih razredih brez baze (`IzracunMesecev.java`, `IzracunPrimerjave.java`), da ju je mogoče testirati.
+- Izračuna pri nalogah 5 in 7 sta v svojih razredih brez baze (`IzracunMesecev.java`, `IzracunPrimerjave.java`), da ju je mogoče testirati.
 - Dokler ni prijave, vse velja za privzetega uporabnika (ana).
  
 ### Frontend
-- Vsi 2: `StranStatistika.jsx` dobi zavihke. Obstoječi prikaz postane zavihek `Mesec`, vsak nov zavihek pa je svoja komponenta: `StatistikaObdobje.jsx`, `StatistikaMeseci.jsx`, `StatistikaPrimerjava.jsx`.
-- Mojca 2 uporabi obstoječa `TabelaStatistike` in `ObrocniGraf`, ki se zato prestavita v svojo datoteko.
-- Omar 2: stolpčni graf je narisan s SVG, tako kot obstoječi obročni graf (brez dodatnih knjižnic).
-- Patrik 2: tabela s stolpci Kategorija, prvi mesec, drugi mesec, Razlika, Sprememba.
-- Nove funkcije v `zaledje.js`: `naloziObdobje`, `naloziMesece`, `naloziPrimerjavo`.
+- Naloga 2: `StranStatistika.jsx` dobi zavihke. Obstoječi prikaz postane zavihek `Mesec`, vsak nov zavihek pa je svoja komponenta: `StatistikaObdobje.jsx`, `StatistikaMeseci.jsx`, `StatistikaPrimerjava.jsx`.
+- Naloga 4: uporabi obstoječa `TabelaStatistike` in `ObrocniGraf`, ki se zato prestavita v svojo datoteko. Prestavitev naredi Mojca v nalogi 2, da ne pride do konfliktov v gitu.
+- Naloga 4: obdobje za `Zadnji 3 meseci` izračuna frontend (backend dobi samo `od` in `do`): od 1. dne meseca, ki je dva meseca pred tekočim, do zadnjega dne tekočega meseca.
+- Naloga 6: stolpčni graf je narisan s SVG, tako kot obstoječi obročni graf (brez dodatnih knjižnic).
+- Naloga 8: tabela s stolpci Kategorija, prvi mesec, drugi mesec, Razlika, Sprememba.
+- Nove funkcije v `zaledje.js`: `naloziObdobje` (naloga 4), `naloziMesece` (naloga 6), `naloziPrimerjavo` (naloga 8).
  
 ### Testi
-- Mojca 1: `IzracunStatistikeTest.java` (dopolnitev) – AC1, AC4, AC5
-- Omar 1: `IzracunMesecevTest.java` – AC6, AC7, AC8
-- Patrik 1: `IzracunPrimerjaveTest.java` – AC9, AC10, AC11, AC12
+- Naloga 3: `IzracunStatistikeTest.java` (dopolnitev) – AC1, AC4, AC5
+- Naloga 5: `IzracunMesecevTest.java` – AC6, AC7, AC8
+- Naloga 7: `IzracunPrimerjaveTest.java` – AC9, AC10, AC11, AC12
 - AC2 se preveri v Swaggerju, ker prvi in zadnji dan vključi poizvedba v bazi, enotski testi pa baze ne uporabljajo.
 - AC3, AC13, AC14 in prikazi na frontendu se preverijo ročno v brskalniku.
  
