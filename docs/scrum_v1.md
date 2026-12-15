@@ -191,15 +191,15 @@ Oceno smo izvedli ročno: TODO (kdo in kdaj).
  
 | Kriterij | Ocena (1–5) | Utemeljitev |
 |---|:---:|---|
-| P1.1 Declared Assumptions & Dependencies | | |
-| P1.2 Explicit Constraint & Scope Boundaries | | |
-| P1.3 Requirement/Task-Level Dependency & Risk Traceability | | |
-| P1.4 Dependency Verification & Failure-Mode Handling | | |
-| P2.1 Functional and User Requirement Coverage | | |
-| P2.2 Exceptional Behavior & Scope Definition | | |
-| P2.3 Technical, Operational & Quality Constraints | | |
-| P2.4 Dependency & Delivery Planning | | |
-| P2.5 Specification Completeness Management | | |
+| P1.1 Declared Assumptions & Dependencies | 2 | Piše, da morajo v bazi obstajati testni stroški, ne piše pa, da mora biti verzija Jave 21 zaradi pom.xml |
+| P1.2 Explicit Constraint & Scope Boundaries | 3 | Piše, da ne delamo napovedi porabe, izvoza podatkov in primerjave z drugimi uporabniki, ne piše pa, da se ne da primerjati let 2025 in 2026 ali klikniti na stolpec v grafu |
+| P1.3 Requirement/Task-Level Dependency & Risk Traceability | 3 | Pri nalogah piše, od česa so odvisne (npr. naloga 6 od nalog 1, 2 in 5), ne piše pa, kaj se zgodi, če ena od njih ni narejena |
+| P1.4 Dependency Verification & Failure-Mode Handling | 3 | Piše, kaj vidi uporabnik, če backend ne teče (AC13), in da se prikaz preveri ročno v brskalniku, ne piše pa, kako preverimo, ali so testni podatki pravilno naloženi v bazo |
+| P2.1 Functional and User Requirement Coverage | 4 | Vsi trije deli zgodbe imajo kriterije (obdobja AC1–AC5, meseci AC6–AC8, kategorije AC9–AC12), pri prepoznavanju finančnih navad pa kriteriji pomagajo samo delno, ker si mora uporabnik veliko razložiti sam |
+| P2.2 Exceptional Behavior & Scope Definition | 4 | Napake in posebni primeri so opisani (AC4, AC5, AC8, AC10–AC13), ni pa AC za neveljavno leto, čeprav ga koda zavrne z napako 400 |
+| P2.3 Technical, Operational & Quality Constraints | 4 | Tehnične zahteve so zapisane (npr. graf s SVG brez dodatnih knjižnic, zneski na 2 decimalki, napaka 400), ne piše pa, kako hitro se mora stran naložiti ali kako so podatki zaščiteni |
+| P2.4 Dependency & Delivery Planning | 1 |  Zapisana sta trajanje sprinta in odvisnost med nalogami, pri posameznih nalogah pa ni rokov, do kdaj morajo biti narejene. 
+| P2.5 Specification Completeness Management | 5 | Kar v dokumentu še manjka, je jasno označeno s TODO, zato se vidi, kaj ni dokončano |
  
 ### Compartmentalized (C)
  
