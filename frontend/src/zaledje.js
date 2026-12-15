@@ -59,10 +59,11 @@ export const naloziDnevniLimit = () => posljiZahtevo("/dnevni-limit");
 export const naloziPriliv = () => posljiZahtevo("/priliv");
 //poraba po glavnih kategorijah za izbran mesec (mesec 1 do 12), napaka 400 pomeni neveljavno leto ali mesec
 export const naloziStatistiko = (leto, mesec) => posljiZahtevo(`/statistika?leto=${leto}&mesec=${mesec}`);
+//poraba po izbranem obdobju; napaka 400 pomeni manjkajoč datum ali neveljaven datumski interval
+export const naloziObdobje = (od, doDatuma) => posljiZahtevo(`/statistika/obdobje?od=${od}&do=${doDatuma}`);
 //skupna poraba po mesecih izbranega leta: { meseci: [12 x { mesec, vsota }], povprecje }, napaka 400 pomeni neveljavno leto
 export const naloziMesece = (leto) => posljiZahtevo(`/statistika/meseci?leto=${leto}`);
 //shrani priliv za tekoči mesec, ce obstaja ga backend posodobi
 export const shraniPriliv = (znesek) => posljiJson("/priliv", "PUT", {znesek});
-
 //ustvari nov racun, napaka 400 pomeni neveljaven vnos, 409 pa zasedeno uporabnisko ime ali e-posto
 export const registriraj = (uporabnik) => posljiJson("/registracija", "POST", uporabnik);
