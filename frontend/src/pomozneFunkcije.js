@@ -74,3 +74,25 @@ export const najdiNapakoObrazca = (podatki) => {
   }
   return null;
 };
+
+//imena mesecev za spustne sezname in grafe (indeks 0 = januar)
+export const imenaMesecev = [
+  "Januar", "Februar", "Marec", "April", "Maj", "Junij", "Julij", "Avgust", "September", "Oktober", "November", "December",
+];
+//v tabeli slovenski zapis (361,20 €, 43,1 %), na grafu in v opisu izseka pa s piko (141.80 €, 16.9 %)
+export const znesekVTabeli = (znesek) => `${Number(znesek).toFixed(2).replace(".", ",")} €`;
+export const odstotekVTabeli = (odstotek) => `${Number(odstotek).toFixed(1).replace(".", ",")} %`;
+export const znesekNaGrafu = (znesek) => `${Number(znesek).toFixed(2)} €`;
+export const odstotekNaGrafu = (odstotek) => `${Number(odstotek).toFixed(1)} %`;
+//skupaj sestejemo v centih, da se ne kopicijo napake zaokrozevanja
+export const sestejZneske = (vrstice) => vrstice.reduce((vsota, v) => vsota + Math.round(Number(v.vsota) * 100), 0) / 100;
+//datum iz delov (leto, mesec 1 do 12, dan) v obliki LLLL-MM-DD; namenoma brez toISOString(), ker ta uporablja cas UTC in zamakne datum
+export const sestaviDatum = (leto, mesec, dan) =>
+    `${leto}-${String(mesec).padStart(2, "0")}-${String(dan).padStart(2, "0")}`;
+//Date v obliki LLLL-MM-DD po lokalnem casu (getMonth vraca 0-11)
+export const datumVNiz = (datum) => sestaviDatum(datum.getFullYear(), datum.getMonth() + 1, datum.getDate());
+//2026-10-01 -> 1. 10. 2026
+export const datumVSlovenski = (niz) => {
+  const [leto, mesec, dan] = niz.split("-").map(Number);
+  return `${dan}. ${mesec}. ${leto}`;
+};
