@@ -7,10 +7,12 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.time.LocalDate;
 import java.util.List;
 @RestController
 public class KontrolerStatistika {
@@ -34,7 +36,7 @@ public class KontrolerStatistika {
         return storitevStatistika.izracunaj(leto, mesec);
     }
 
-        @GetMapping("/statistika/meseci")
+    @GetMapping("/statistika/meseci")
     @Operation(summary = "Prikaži skupno porabo po mesecih izbranega leta",
             description = "Vrne vseh 12 mesecev (brez stroškov je vsota 0) in povprečje mesecev s stroški. Brez parametra velja tekoče leto.")
     @ApiResponses(value = {
@@ -44,5 +46,21 @@ public class KontrolerStatistika {
     public StatistikaMesecev prikaziMesece(
             @Parameter(description = "Leto (2000 do 2100)", example = "2026") @RequestParam(required = false) Integer leto) {
         return storitevStatistika.izracunajMesece(leto);
+    }
+
+    @GetMapping("/statistika/obdobje")
+    @Operation(summary = "Prikaži porabo po kategorijah za obdobje",
+            description = "Vsote podkategorij se prištejejo glavni kategoriji, seznam je urejen od največje do najmanjše porabe. "
+                    + "Začetni in končni datum sta vključena, če v obdobju ni stroškov, pa je seznam prazen.")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Statistika izračunana (lahko prazen seznam)"),
+            @ApiResponse(responseCode = "400", description = "Manjka datum, začetni datum je po končnem ali datum je napačne oblike")
+    })
+    public List<StatistikaKategorije> prikaziObdobje(
+            @Parameter(description = "Začetni datum (LLLL-MM-DD)", example = "2026-04-01")
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate od,
+            @Parameter(description = "Končni datum (LLLL-MM-DD)", example = "2026-06-30")
+            @RequestParam(name = "do", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate doDatuma) {
+        return storitevStatistika.izracunajObdobje(od, doDatuma);
     }
 }

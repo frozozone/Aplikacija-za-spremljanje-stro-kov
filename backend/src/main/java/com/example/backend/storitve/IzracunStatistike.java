@@ -2,6 +2,7 @@ package com.example.backend.storitve;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.time.LocalDate;
 import java.time.YearMonth;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -36,6 +37,16 @@ public final class IzracunStatistike {
             throw napaka("Mesec mora biti med 1 in 12");
         }
         return YearMonth.of(leto, mesec);
+    }
+
+    //preveri obdobje od-do (oba datuma vkljucena): manjkajoc datum ali zacetek po koncu je napaka 400; isti dan za zacetek in konec je dovoljen
+    public static void preveriObdobje(LocalDate od, LocalDate doDatuma) {
+        if (od == null || doDatuma == null) {
+            throw napaka("Podati je treba začetni in končni datum.");
+        }
+        if (od.isAfter(doDatuma)) {
+            throw napaka("Začetni datum ne sme biti po končnem.");
+        }
     }
 
     //vsote podkategorij pristeje glavni kategoriji, izracuna odstotke in uredi od najvecje do najmanjse porabe; prazen seznam pomeni, da v mesecu ni stroskov

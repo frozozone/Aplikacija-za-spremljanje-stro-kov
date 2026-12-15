@@ -46,7 +46,15 @@ public class StoritevStatistika {
         List<VsotaPoMesecu> vrstice = strosekBaza.vsotaPoMesecih(
                 uporabnik.getId(), LocalDate.of(izbranoLeto, 1, 1), LocalDate.of(izbranoLeto, 12, 31));
         return IzracunMesecev.izracunaj(vrstice);
-    }  
+    }
+
+    //poraba za poljubno obdobje (oba robna dneva vkljucena), nov izracun ni potreben
+    public List<StatistikaKategorije> izracunajObdobje(LocalDate od, LocalDate doDatuma) {
+        IzracunStatistike.preveriObdobje(od, doDatuma);
+        Uporabnik uporabnik = poisciPrivzetegaUporabnika();
+        List<VsotaPoKategoriji> vsote = strosekBaza.vsotaPoKategorijah(uporabnik.getId(), od, doDatuma);
+        return IzracunStatistike.izracunaj(vsote);
+    }
 
     private Uporabnik poisciPrivzetegaUporabnika() {
         return uporabnikBaza.findByUporabniskoIme(privzetiUporabnik)
