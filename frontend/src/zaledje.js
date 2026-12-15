@@ -59,6 +59,8 @@ export const naloziDnevniLimit = () => posljiZahtevo("/dnevni-limit");
 export const naloziPriliv = () => posljiZahtevo("/priliv");
 //poraba po glavnih kategorijah za izbran mesec (mesec 1 do 12), napaka 400 pomeni neveljavno leto ali mesec
 export const naloziStatistiko = (leto, mesec) => posljiZahtevo(`/statistika?leto=${leto}&mesec=${mesec}`);
+//skupna poraba po mesecih izbranega leta: { meseci: [12 x { mesec, vsota }], povprecje }, napaka 400 pomeni neveljavno leto
+export const naloziMesece = (leto) => posljiZahtevo(`/statistika/meseci?leto=${leto}`);
 //shrani priliv za tekoči mesec, ce obstaja ga backend posodobi
 export const shraniPriliv = (znesek) => posljiJson("/priliv", "PUT", {znesek});
 
