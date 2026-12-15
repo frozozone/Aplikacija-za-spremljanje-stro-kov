@@ -45,22 +45,23 @@ Dnevni limit se vsak dan izračuna na novo. Če danes porabiš manj, je jutri dn
 - vnos mesečnega priliva (PU7), prikaz priporočenega dnevnega limita (PU9) in opozorilo pred shranjevanjem stroška, ki preseže dnevni limit (PU8)
 - registracija uporabnika (PU11); prijave še ni
 - upravljanje kategorij in podkategorij (PU10)
+- pregled porabe po kategorijah za izbran mesec in za obdobje (zadnji 3 meseci, to leto ali po meri) ter poraba po mesecih izbranega leta s povprečjem na mesec, ki upošteva samo mesece s stroški (PU6); če v izbranem obdobju ni stroškov, se izpiše sporočilo "Za prikaz statistike ni dovolj podatkov."
 
 Načrtovano:
-- pregled porabe po kategorijah za tekoči mesec (PU6); če je stroškov premalo, se izpiše sporočilo "premalo podatkov"
+- primerjava porabe po kategorijah med dvema mesecema (zavihek Primerjava je že na strani Statistika, a za zdaj izpiše samo "V izdelavi")
 
 ### Obseg rešitve in morebitne omejitve
 
-Aplikacija pokriva vnos stroškov, izračun dnevnega limita in pregled porabe za tekoči koledarski mesec.
+Aplikacija pokriva vnos stroškov, izračun dnevnega limita za tekoči koledarski mesec in pregled porabe za izbran mesec, poljubno obdobje ali po mesecih izbranega leta.
 
 Omejitve:
 - stroške uporabnik vnaša ročno, povezave z banko ni,
-- podprta je ena valuta, obdobje je vedno koledarski mesec,
+- podprta je ena valuta, dnevni limit se vedno računa za koledarski mesec,
 - namenjena je rednim mesečnim prilivom; pri nerednih (npr. honorarji) limit ni smiseln,
 - limit je samo priporočilo, aplikacija vnosa stroška ne prepreči,
 - limit je točen šele, ko so vneseni večji stroški (npr. najemnina), zato jih je najbolje vnesti takoj na začetku meseca,
 - varčevalnih ciljev ni; če želiš nekaj prihraniti, vpišeš ustrezno nižji priliv,
-- večmesečnih trendov in napovedi ni,
+- napovedi porabe ni,
 - prijave uporabnikov še ni, zato priliv in limit veljata za privzetega uporabnika
 
 ### Besednjak
@@ -92,7 +93,7 @@ PU2: iskanje in filtriranje stroškov\
 PU3: dodajanje stroška\
 PU4: urejanje in brisanje stroška\
 PU5: izbira kategorije\
-PU6: pregled statistike po kategorijah\
+PU6: pregled statistike po kategorijah (za mesec ali obdobje) in porabe po mesecih izbranega leta\
 PU7: vnos mesečnega priliva\
 PU8: opozorilo o preseganju priporočenega dnevnega limita\
 PU9: prikaz priporočenega dnevnega limita\
@@ -116,7 +117,8 @@ Povezave:
 [Opis primerov uporabe](docs/DPU/Primeri_uporabe_PU-01_PU-10.pdf)
 ## Uporabniške zgodbe:
 [Uporabniške zgodbe](docs/user-stories.md)\
-[Uporabniške zgodbe 2](docs/user-stories_v2.md)
+[Uporabniške zgodbe 2](docs/user-stories_v2.md)\
+[Scrum v1: US-7 Statistične analize porabe](docs/scrum_v1.md)
 ## Razredni diagram:
 ![Razredni diagram](docs/Razredni-diagram/Class_Diagram.svg)
 
@@ -169,15 +171,18 @@ Baza in orodja:
 │   │   │   ├── UporabnikBaza.java          # JpaRepository + iskanje po uporabniškem imenu, zasedenost imena in e-pošte
 │   │   │   ├── Vloga.java                  # tabela vloga
 │   │   │   ├── VlogaBaza.java              # JpaRepository + iskanje po nazivu
-│   │   │   └── VsotaPoKategoriji.java
+│   │   │   ├── VsotaPoKategoriji.java
+│   │   │   └── VsotaPoMesecu.java          # vsota stroškov v enem mesecu (rezultat poizvedbe)
 │   │   ├── storitve/
 │   │   │   ├── DnevniLimitOdgovor.java
 │   │   │   ├── IzracunDnevnegaLimita.java
+│   │   │   ├── IzracunMesecev.java         # dopolni mesece brez stroškov in izračuna povprečje
 │   │   │   ├── IzracunStatistike.java
 │   │   │   ├── KategorijaZahteva.java
 │   │   │   ├── PrilivZahteva.java
 │   │   │   ├── RegistracijaZahteva.java
 │   │   │   ├── StatistikaKategorije.java
+│   │   │   ├── StatistikaMesecev.java      # odgovor GET /statistika/meseci (12 mesecev in povprečje)
 │   │   │   ├── StoritevDnevniLimit.java
 │   │   │   ├── StoritevKategorija.java
 │   │   │   ├── StoritevPriliv.java
@@ -194,7 +199,8 @@ Baza in orodja:
 │   │   │   └── KontrolerKategorijaTest.java    # endpointi kategorij
 │   │   └── storitve/
 │   │       ├── IzracunDnevnegaLimitaTest.java  # dnevni limit
-│   │       ├── IzracunStatistikeTest.java      # statistika
+│   │       ├── IzracunMesecevTest.java         # poraba po mesecih
+│   │       ├── IzracunStatistikeTest.java      # statistika za mesec in obdobje
 │   │       ├── StoritevKategorijaTest.java     # upravljanje kategorij
 │   │       └── StoritevUporabnikTest.java      # logika registracije
 │   ├── mvnw, mvnw.cmd                      # Maven Wrapper
@@ -206,7 +212,12 @@ Baza in orodja:
 │   │   ├── Header.jsx                      # glava strani
 │   │   ├── StranStroski.jsx                # glavna stran: nalaganje podatkov, iskanje, filter, strani
 │   │   ├── barveStatistike.js
-│   │   ├── StranStatistika.jsx 
+│   │   ├── StranStatistika.jsx             # stran Statistika z zavihki
+│   │   ├── StatistikaMesec.jsx             # zavihek Mesec: poraba po kategorijah za izbran mesec
+│   │   ├── StatistikaObdobje.jsx           # zavihek Obdobje: zadnji 3 meseci, to leto ali po meri
+│   │   ├── StatistikaMeseci.jsx            # zavihek Po mesecih: stolpčni graf in povprečje
+│   │   ├── StatistikaPrimerjava.jsx        # zavihek Primerjava (še v izdelavi)
+│   │   ├── PrikazStatistike.jsx            # skupna tabela in obročni graf za zavihka Mesec in Obdobje
 │   │   ├── StranRegistracija.jsx           # obrazec za registracijo
 │   │   ├── StranKategorije.jsx             # upravljanje kategorij in podkategorij
 │   │   ├── TabelaStroskov.jsx              # tabela stroškov z gumboma za urejanje in brisanje
@@ -227,6 +238,7 @@ Baza in orodja:
 │   └── praktikum_baza.sql                  # ustvari tabele in vstavi testne podatke
 ├── docs/
 │   ├── class_diagram.md
+│   ├── scrum_v1.md                         # scrum za US-7 (statistične analize porabe)
 │   ├── user-stories.md
 │   ├── user-stories_v2.md
 │   ├── DPU                                 # diagram primerov uporabe
@@ -259,7 +271,7 @@ Kje so pomembne stvari:
 
 Na računalniku moraš imeti nameščeno:
 - Git,
-- Javo (JDK 21 ali novejšo),
+- Javo (JDK 21; na JDK 25 del testov pade, ker Mockito v tej različici tam ne deluje),
 - Node.js 22 ali novejši (zraven pride tudi npm) naložimo v mapo frontend,
 - Docker Desktop,
 - po želji DataGrip za pregled baze
@@ -351,8 +363,8 @@ Testi ne potrebujejo baze ali Dockerja, ker je baza nadomeščena z mock objekti
 
 | Član | Funkcionalnost | Testne datoteke |
 |---|---|---|
-| Mojca Ivanovič Kopecky | dnevni limit, statistika | `IzracunDnevnegaLimitaTest`, `IzracunStatistikeTest` |
-| Omar Gušmirović | registracija uporabnika | `StoritevUporabnikTest` |
+| Mojca Ivanovič Kopecky | dnevni limit, statistika za mesec in obdobje | `IzracunDnevnegaLimitaTest`, `IzracunStatistikeTest` |
+| Omar Gušmirović | registracija uporabnika, poraba po mesecih | `StoritevUporabnikTest`, `IzracunMesecevTest` |
 | Patrik Martinec | upravljanje kategorij | `StoritevKategorijaTest`, `KontrolerKategorijaTest` |
 
 ## Navodila za razvijalce
