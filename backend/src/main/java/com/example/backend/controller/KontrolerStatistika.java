@@ -2,6 +2,7 @@ package com.example.backend.controller;
 
 import com.example.backend.storitve.StatistikaKategorije;
 import com.example.backend.storitve.StatistikaMesecev;
+import com.example.backend.storitve.PrimerjavaKategorij;
 import com.example.backend.storitve.StoritevStatistika;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -62,5 +63,20 @@ public class KontrolerStatistika {
             @Parameter(description = "Končni datum (LLLL-MM-DD)", example = "2026-06-30")
             @RequestParam(name = "do", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate doDatuma) {
         return storitevStatistika.izracunajObdobje(od, doDatuma);
+    }
+
+    @GetMapping("/statistika/primerjava")
+    @Operation(summary = "Primerjaj porabo po kategorijah med dvema mesecema",
+            description = "Vrne zneska za oba meseca, razliko in odstotno spremembo po kategoriji.")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Primerjava izračunana"),
+            @ApiResponse(responseCode = "400", description = "Manjkajoč/neveljaven mesec ali izbrana ista meseca")
+    })
+    public List<PrimerjavaKategorij> prikaziPrimerjavo(
+            @Parameter(description = "Prvi mesec v obliki YYYY-MM", example = "2026-04")
+            @RequestParam(name = "mesecA", required = false) String mesecA,
+            @Parameter(description = "Drugi mesec v obliki YYYY-MM", example = "2026-05")
+            @RequestParam(name = "mesecB", required = false) String mesecB) {
+        return storitevStatistika.primerjaj(mesecA, mesecB);
     }
 }

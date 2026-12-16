@@ -4,9 +4,6 @@
 
 [Diagram v polni velikosti](Razredni-diagram/Class_Diagram.svg)
 
-#### Še ni implementirano
-- `StoritevStatistika`, `KontrolerStatistika` in `StatistikaKategorije` (PU6)
-
 ## Opis razredov:
 Aplikacija je slojevita: kontroler, storitev, repozitorij, entiteta.
 
@@ -30,7 +27,8 @@ Vsi razširjajo JpaRepository, ki že vsebuje osnovne operacije (findAll, findBy
 - `IzracunDnevnegaLimita`: pomožni razred s statičnimi metodami. Izračun je ločen od baze, zato ga je lahko testirati.
 - `StoritevPriliv`: poišče priliv za tekoči mesec ter ga ustvari ali posodobi.
 - `StoritevKategorija`: dodajanje, preimenovanje in brisanje kategorij ter preverjanje unikatnosti, hierarhije in uporabe pri stroških.
-- `StoritevStatistika`(načrtovano): statistika porabe po kategorijah za izbrano obdobje.
+- `StoritevStatistika`: statistika porabe po kategorijah za izbrano obdobje in primerjava dveh mesecev.
+- `IzracunPrimerjave`: združi rezultate statistike po kategorijah, izračuna razlike in odstotne spremembe ter jih uredi.
 
 ### Kontrolerji:
 Kontrolerji sprejmejo zahtevo s frontenda in jo predajo storitvi oz. repozitoriju.
@@ -38,13 +36,14 @@ Kontrolerji sprejmejo zahtevo s frontenda in jo predajo storitvi oz. repozitorij
 - `KontrolerKategorija`, `KontrolerNacinPlacila`: `prikaziKategorije` in `prikaziNacinePlacila` vrneta šifrant po abecedi za izbiro v obrazcu (PU5); kontroler kategorij omogoča tudi CRUD (PU10).
 - `KontrolerDnevniLimit`: `prikaziDnevniLimit` vrne današnji dnevni limit (PU9) ali 404, če priliv še ni vnesen. Iz odgovora frontend izračuna opozorilo o preseganju limita (PU8).
 - `KontrolerPriliv`: `prikaziPriliv` in `shraniPriliv` za mesečni priliv (PU7).
-- `KontrolerStatistika`(načrtovano): vrne statistiko po kategorijah.
+- `KontrolerStatistika`: vrne statistiko po kategorijah in primerjavo porabe prek `/statistika/primerjava`.
 - `ObravnavaNapak`: napake iz vseh kontrolerjev (ResponseStatusException, neveljavni podatki, kršitve baze) vrne v obliki `{"message": "..."}`.
 
 ### record:
 - `DnevniLimitOdgovor`: rezultat izračuna dnevnega limita, ki ga prejme frontend (priliv, poraba do včeraj/danes/ta mesec, preostali dnevi, limit, preseženi zneski).
 - `PrilivZahteva`: telo zahteve za vnos priliva (znesek, obvezen in večji od 0).
-- `StatistikaKategorije`(načrtovano): ena vrstica statistike: kategorija, vsota in odstotek.
+- `StatistikaKategorije`: ena vrstica statistike: kategorija, vsota in odstotek.
+- `PrimerjavaKategorij`: ena vrstica primerjave: zneska za meseca A in B, razlika in odstotna sprememba.
 
 ## Ključne metode in potek funkcionalnosti:
 - `StoritevDnevniLimit.izracunajZaDanes`: iz baze zbere priliv ter porabo do včeraj in danes, nato pokliče `IzracunDnevnegaLimita.izracunaj`, ki izračuna limit = (priliv − porabljeno do včeraj) / preostali dnevi (vključno z današnjim), zaokroženo navzdol na 2 decimalki; če je priliv že porabljen, je limit 0.
@@ -53,5 +52,6 @@ Kontrolerji sprejmejo zahtevo s frontenda in jo predajo storitvi oz. repozitorij
 - `KontrolerStrosek.pridobi, dodaj, posodobi in izbrisi`: pregled, iskanje ter dodajanje, urejanje in brisanje stroškov; pred shranjevanjem današnjega stroška odjemalec prek `KontrolerDnevniLimit` preveri prekoračitev dnevnega limita (PU8).
 - `KategorijaBaza` in `NacinPlacilaBaza` (`findAllByOrderByNazivAsc`): pridobi urejenega šifranta kategorij in načinov plačila za izbiro pri vnosu ali urejanju stroška.
 - `StoritevStatistika.izracunajZaObdobje`: za izbrano obdobje zbere stroške uporabnika, jih združi po kategorijah ter izračuna skupne zneske in odstotne deleže porabe v zapisu `StatistikaKategorije`.
+- `StoritevStatistika.primerjaj`: zbere statistiko za oba meseca in pokliče `IzracunPrimerjave`, ki združi kategorije po ID-ju, izračuna spremembe ter uredi rezultat.
 - `StoritevKategorija.dodaj, preimenuj in izbrisi`: upravljanje kategorij in podkategorij; pred dodajanjem ali preimenovanjem preveri, da je ime novo, pred brisanjem pa preveri neposredne in podrejene stroške ter obstoj podkategorij.
 - `ObravnavaNapak`: prestreže izjeme iz kontrolerjev in storitev (neveljaven znesek, manjkajoč priliv, ...), ter vrne ustrezno sporočilo o napaki.
