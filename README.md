@@ -46,9 +46,10 @@ Dnevni limit se vsak dan izračuna na novo. Če danes porabiš manj, je jutri dn
 - registracija uporabnika (PU11); prijave še ni
 - upravljanje kategorij in podkategorij (PU10)
 - pregled porabe po kategorijah za izbran mesec in za obdobje (zadnji 3 meseci, to leto ali po meri) ter poraba po mesecih izbranega leta s povprečjem na mesec, ki upošteva samo mesece s stroški (PU6); če v izbranem obdobju ni stroškov, se izpiše sporočilo "Za prikaz statistike ni dovolj podatkov."
+- backend endpoint za primerjavo porabe po kategorijah med dvema mesecema (`GET /statistika/primerjava?mesecA=YYYY-MM&mesecB=YYYY-MM`), vključno z razliko in odstotno spremembo
 
 Načrtovano:
-- primerjava porabe po kategorijah med dvema mesecema (zavihek Primerjava je že na strani Statistika, a za zdaj izpiše samo "V izdelavi")
+- povezava zavihka Primerjava v frontend-u z endpointom `/statistika/primerjava` (zavihek za zdaj izpiše "V izdelavi")
 
 ### Obseg rešitve in morebitne omejitve
 
@@ -177,16 +178,18 @@ Baza in orodja:
 │   │   │   ├── DnevniLimitOdgovor.java
 │   │   │   ├── IzracunDnevnegaLimita.java
 │   │   │   ├── IzracunMesecev.java         # dopolni mesece brez stroškov in izračuna povprečje
+│   │   │   ├── IzracunPrimerjave.java       # združi kategorije ter izračuna razliko in spremembo
 │   │   │   ├── IzracunStatistike.java
 │   │   │   ├── KategorijaZahteva.java
 │   │   │   ├── PrilivZahteva.java
 │   │   │   ├── RegistracijaZahteva.java
 │   │   │   ├── StatistikaKategorije.java
 │   │   │   ├── StatistikaMesecev.java      # odgovor GET /statistika/meseci (12 mesecev in povprečje)
+│   │   │   ├── PrimerjavaKategorij.java     # ena vrstica primerjave dveh mesecev
 │   │   │   ├── StoritevDnevniLimit.java
 │   │   │   ├── StoritevKategorija.java
 │   │   │   ├── StoritevPriliv.java
-│   │   │   ├── StoritevStatistika.java
+│   │   │   ├── StoritevStatistika.java     # statistika in primerjava mesecev
 │   │   │   ├── StoritevUporabnik.java
 │   │   │   └── UporabnikOdgovor.java 
 │   │   └── config/
@@ -200,6 +203,7 @@ Baza in orodja:
 │   │   └── storitve/
 │   │       ├── IzracunDnevnegaLimitaTest.java  # dnevni limit
 │   │       ├── IzracunMesecevTest.java         # poraba po mesecih
+│   │       ├── IzracunPrimerjaveTest.java      # primerjava kategorij med meseci
 │   │       ├── IzracunStatistikeTest.java      # statistika za mesec in obdobje
 │   │       ├── StoritevKategorijaTest.java     # upravljanje kategorij
 │   │       └── StoritevUporabnikTest.java      # logika registracije

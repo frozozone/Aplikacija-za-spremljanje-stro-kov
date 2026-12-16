@@ -56,6 +56,23 @@ public class StoritevStatistika {
         return IzracunStatistike.izracunaj(vsote);
     }
 
+    public List<PrimerjavaKategorij> primerjaj(String mesecA, String mesecB) {
+        YearMonth obdobjeA = IzracunPrimerjave.preberiMesec(mesecA, "mesecA");
+        YearMonth obdobjeB = IzracunPrimerjave.preberiMesec(mesecB, "mesecB");
+        IzracunPrimerjave.preveriRazlicnaMeseca(obdobjeA, obdobjeB);
+
+        Uporabnik uporabnik = poisciPrivzetegaUporabnika();
+        List<StatistikaKategorije> statistikaA = pridobiZaMesec(uporabnik.getId(), obdobjeA);
+        List<StatistikaKategorije> statistikaB = pridobiZaMesec(uporabnik.getId(), obdobjeB);
+        return IzracunPrimerjave.izracunaj(statistikaA, statistikaB);
+    }
+
+    private List<StatistikaKategorije> pridobiZaMesec(Long uporabnikId, YearMonth mesec) {
+        List<VsotaPoKategoriji> vsote = strosekBaza.vsotaPoKategorijah(
+            uporabnikId, mesec.atDay(1), mesec.atEndOfMonth());
+        return IzracunStatistike.izracunaj(vsote);
+    }
+
     private Uporabnik poisciPrivzetegaUporabnika() {
         return uporabnikBaza.findByUporabniskoIme(privzetiUporabnik)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR,
