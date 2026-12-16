@@ -179,6 +179,71 @@ INSERT INTO strosek (tk_uporabnik, tk_kategorija, tk_nacin_placila, naziv, znese
 --admin (id 1)
 (1, 10, 3, 'Gostovanje strežnika',      15.00, '2026-06-30', '09:00:00', 'Testni strošek administratorja');
 
+-- Dodatni testni stroški za ano v letu 2026.
+-- Januar ostane brez stroškov; obstoječi junijski zapisi zgoraj so nespremenjeni.
+-- April: skupaj 442,99 €; maj: skupaj 575,79 €.
+INSERT INTO strosek (tk_uporabnik, tk_kategorija, tk_nacin_placila, naziv, znesek, datum, cas, opis) VALUES
+-- februar 2026: skupaj 420,00 €
+(2, 18, 3, 'Najemnina februar',              320.00, '2026-02-01', '09:00:00', 'Testni strošek'),
+(2, 11, 1, 'Nakup živil februar',             42.00, '2026-02-08', '16:10:00', 'Testni strošek'),
+(2, 15, 2, 'Avtobusna karta februar',         38.00, '2026-02-01', '07:45:00', 'Testni strošek'),
+(2, 20, 3, 'Internet februar',                20.00, '2026-02-10', '10:20:00', 'Testni strošek'),
+-- marec 2026: skupaj 480,00 €
+(2, 18, 3, 'Najemnina marec',                320.00, '2026-03-01', '09:00:00', 'Testni strošek'),
+(2, 11, 1, 'Nakup živil marec',               80.00, '2026-03-08', '16:10:00', 'Testni strošek'),
+(2, 15, 2, 'Avtobusna karta marec',           38.00, '2026-03-01', '07:45:00', 'Testni strošek'),
+(2, 21, 3, 'Telefonski račun marec',          22.00, '2026-03-12', '11:00:00', 'Testni strošek'),
+(2, 23, 1, 'Zdravila marec',                  20.00, '2026-03-18', '09:30:00', 'Testni strošek'),
+-- april 2026: skupaj 442,99 €
+(2, 18, 3, 'Najemnina april',                320.00, '2026-04-01', '09:00:00', 'Testni strošek za statistiko obdobja'),
+(2, 15, 2, 'Avtobusna karta april',           38.00, '2026-04-01', '07:45:00', 'Testni strošek za statistiko obdobja'),
+(2, 20, 3, 'Internet april',                  29.99, '2026-04-10', '10:20:00', 'Testni strošek za statistiko obdobja'),
+(2, 11, 1, 'Nakup živil april',               55.00, '2026-04-12', '16:10:00', 'Testni strošek za statistiko obdobja'),
+-- maj 2026: skupaj 575,79 €; zahtevani stroški so na 31. maju
+(2, 18, 3, 'Najemnina maj',                  320.00, '2026-05-31', '09:00:00', 'Testni strošek za statistiko obdobja'),
+(2, 19, 3, 'Elektrika maj',                   38.80, '2026-05-10', '10:15:00', 'Testni strošek za statistiko obdobja'),
+(2, 15, 2, 'Avtobusna karta maj',             38.00, '2026-05-31', '07:45:00', 'Testni strošek za statistiko obdobja'),
+(2, 20, 3, 'Internet maj',                    29.99, '2026-05-10', '10:20:00', 'Testni strošek za statistiko obdobja'),
+(2, 21, 3, 'Telefonski račun maj',            15.00, '2026-05-12', '11:00:00', 'Testni strošek za statistiko obdobja'),
+(2, 11, 1, 'Nakup živil maj',                 60.00, '2026-05-08', '16:10:00', 'Testni strošek za statistiko obdobja'),
+(2, 12, 2, 'Kosilo v restavraciji maj',       30.00, '2026-05-18', '12:30:00', 'Testni strošek za statistiko obdobja'),
+(2, 17, 2, 'Kino maj',                        19.00, '2026-05-20', '20:00:00', 'Testni strošek za statistiko obdobja'),
+(2, 10, 1, 'Drugi stroški maj',               25.00, '2026-05-31', '16:40:00', 'Testni strošek za statistiko obdobja'),
+-- julij 2026: skupaj 520,00 €
+(2, 18, 3, 'Najemnina julij',                320.00, '2026-07-01', '09:00:00', 'Testni strošek'),
+(2, 11, 1, 'Nakup živil julij',               90.00, '2026-07-08', '16:10:00', 'Testni strošek'),
+(2, 15, 2, 'Avtobusna karta julij',           38.00, '2026-07-01', '07:45:00', 'Testni strošek'),
+(2,  8, 2, 'Športna vadba julij',             25.00, '2026-07-13', '18:30:00', 'Testni strošek'),
+(2, 22, 2, 'Naročnine julij',                 30.00, '2026-07-21', '08:00:00', 'Testni strošek'),
+(2, 23, 1, 'Zdravila julij',                  17.00, '2026-07-18', '09:30:00', 'Testni strošek'),
+-- avgust 2026: skupaj 430,00 €
+(2, 18, 3, 'Najemnina avgust',               320.00, '2026-08-01', '09:00:00', 'Testni strošek'),
+(2, 11, 1, 'Nakup živil avgust',              45.00, '2026-08-08', '16:10:00', 'Testni strošek'),
+(2, 15, 2, 'Avtobusna karta avgust',          38.00, '2026-08-01', '07:45:00', 'Testni strošek'),
+(2, 17, 2, 'Kino avgust',                     15.00, '2026-08-20', '20:00:00', 'Testni strošek'),
+(2, 21, 3, 'Telefonski račun avgust',         12.00, '2026-08-12', '11:00:00', 'Testni strošek'),
+-- september 2026: skupaj 460,00 €
+(2, 18, 3, 'Najemnina september',            320.00, '2026-09-01', '09:00:00', 'Testni strošek'),
+(2, 11, 1, 'Nakup živil september',           55.00, '2026-09-08', '16:10:00', 'Testni strošek'),
+(2, 15, 2, 'Avtobusna karta september',       38.00, '2026-09-01', '07:45:00', 'Testni strošek'),
+(2, 20, 3, 'Internet september',              30.00, '2026-09-10', '10:20:00', 'Testni strošek'),
+(2, 10, 1, 'Drugi stroški september',         17.00, '2026-09-22', '16:40:00', 'Testni strošek'),
+-- oktober 2026: skupaj 500,00 €
+(2, 18, 3, 'Najemnina oktober',              320.00, '2026-10-01', '09:00:00', 'Testni strošek'),
+(2, 11, 1, 'Nakup živil oktober',             80.00, '2026-10-08', '16:10:00', 'Testni strošek'),
+(2, 15, 2, 'Avtobusna karta oktober',         38.00, '2026-10-01', '07:45:00', 'Testni strošek'),
+(2, 21, 3, 'Telefonski račun oktober',        30.00, '2026-10-12', '11:00:00', 'Testni strošek'),
+(2,  6, 1, 'Zdravstveni strošek oktober',     32.00, '2026-10-18', '09:30:00', 'Testni strošek'),
+-- november 2026: skupaj 600,00 €
+(2, 18, 3, 'Najemnina november',             320.00, '2026-11-01', '09:00:00', 'Testni strošek'),
+(2, 11, 1, 'Nakup živil november',           120.00, '2026-11-08', '16:10:00', 'Testni strošek'),
+(2, 15, 2, 'Avtobusna karta november',        38.00, '2026-11-01', '07:45:00', 'Testni strošek'),
+(2, 19, 3, 'Elektrika november',              40.00, '2026-11-10', '10:15:00', 'Testni strošek'),
+(2, 24, 2, 'Učbenik november',                50.00, '2026-11-14', '14:25:00', 'Testni strošek'),
+(2, 22, 2, 'Naročnine november',              32.00, '2026-11-21', '08:00:00', 'Testni strošek'),
+-- december 2026: 33,45 € statičnih stroškov + 312,00 € dinamičnih spodaj = 345,45 €
+(2,  4, 1, 'Gospodinjski strošek december',   33.45, '2026-12-14', '16:40:00', 'Testni strošek');
+
 --testni podatki za dnevni limit: priliv in stroski za ano v tekocem mesecu
 --primer: priliv 600, do vceraj porabljeno 300, danes 12 -> dnevni limit 20, danes lahko porabi se 8
 --(na prvi dan v mesecu se najemnina in nakup stejeta kot danasnja poraba)
