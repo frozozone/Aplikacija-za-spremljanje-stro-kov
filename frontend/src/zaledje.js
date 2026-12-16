@@ -63,6 +63,9 @@ export const naloziStatistiko = (leto, mesec) => posljiZahtevo(`/statistika?leto
 export const naloziObdobje = (od, doDatuma) => posljiZahtevo(`/statistika/obdobje?od=${od}&do=${doDatuma}`);
 //skupna poraba po mesecih izbranega leta: { meseci: [12 x { mesec, vsota }], povprecje }, napaka 400 pomeni neveljavno leto
 export const naloziMesece = (leto) => posljiZahtevo(`/statistika/meseci?leto=${leto}`);
+//primerjava porabe po kategorijah med dvema mesecema v obliki LLLL-MM
+export const naloziPrimerjavo = (mesecA, mesecB) =>
+  posljiZahtevo(`/statistika/primerjava?mesecA=${encodeURIComponent(mesecA)}&mesecB=${encodeURIComponent(mesecB)}`);
 //shrani priliv za tekoči mesec, ce obstaja ga backend posodobi
 export const shraniPriliv = (znesek) => posljiJson("/priliv", "PUT", {znesek});
 //ustvari nov racun, napaka 400 pomeni neveljaven vnos, 409 pa zasedeno uporabnisko ime ali e-posto
